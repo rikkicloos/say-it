@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1D22">
+<meta name="description" content="Say it: help saying hard things bravely, clearly and kindly.">
+<title>say it</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@700&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #1E1D22;
+    --surface: #26252B;
+    --bar: #18171C;
+    --line: #333238;
+    --fog: #EAE4E7;
+    --muted: #A29BA6;
+    --pinksta: #E6336E;
+    --tranquility: #64BE94;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--midnight); color: var(--fog); font-family: 'Outfit', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100dvh; }
+  button, input, textarea { font: inherit; color: inherit; }
+  a { color: var(--fog); }
+  .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 24px 24px calc(120px + env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: env(safe-area-inset-top); margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand img { width: 24px; height: 28px; }
+  .eyebrow { margin: 0 0 8px; font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0 0 24px; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+  h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  p { line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .card { background: var(--surface); border-radius: 22px; padding: 20px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--fog); border: none; text-align: left; cursor: pointer; }
+  .tile strong { font-size: 16px; font-weight: 600; }
+  .tile span.d { font-size: 13px; line-height: 1.35; color: var(--muted); }
+  textarea, input[type=text] { width: 100%; background: var(--midnight); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 16px; line-height: 1.4; resize: vertical; caret-color: var(--pinksta); }
+  textarea:focus, input:focus { outline: 2px solid var(--pinksta); outline-offset: 1px; }
+  .draft { background: none; border: none; padding: 0; min-height: 88px; resize: none; font-size: 17px; }
+  .draft:focus { outline: none; }
+  label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  label small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .btn { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--fog); color: var(--midnight); border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--muted); padding: 0; }
+  .link { color: var(--muted); text-decoration: none; font-size: 14px; padding: 12px 0; background: none; border: none; cursor: pointer; }
+  .hand { font-family: 'Caveat', cursive; font-weight: 700; font-size: 25px; line-height: 1.15; margin: 0; }
+  .rule { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+  .result { white-space: pre-wrap; font-size: 17px; line-height: 1.5; }
+  .note { font-size: 13px; color: var(--muted); }
+  .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--tranquility); margin: 1px 0 0; flex-shrink: 0; }
+  .phrase { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+  .phrase button { flex-shrink: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; font-size: 14px; }
+  .chip[aria-pressed=true] { border-color: var(--fog); color: var(--fog); }
+  [hidden] { display: none !important; }
+
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bar); border-top: 1px solid #2E2D33; padding-bottom: env(safe-area-inset-bottom); }
+  nav .inner { max-width: 480px; margin: 0 auto; height: 72px; padding: 0 8px; display: flex; align-items: flex-start; }
+  nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 0; background: none; border: none; color: var(--muted); font-size: 10.5px; line-height: 1.2; cursor: pointer; min-height: 56px; }
+  nav button[aria-current=page] { color: var(--fog); font-weight: 600; }
+  nav .center { margin-top: -22px; color: var(--fog); font-weight: 600; padding: 0; }
+  nav .center .disc { width: 60px; height: 60px; border-radius: 50%; background: var(--pinksta); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--midnight); }
+  svg.i { width: 24px; height: 24px; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <div class="brand"><img src="mark.svg" alt=""><span>say it</span></div>
+  </header>
+
+  <!-- HOME -->
+  <section data-view="home">
+    <p class="eyebrow">Hi there</p>
+    <h1>What do you need<br>to say?</h1>
+    <div class="card stack">
+      <label for="homeDraft" hidden>What's on your mind</label>
+      <textarea id="homeDraft" class="draft" placeholder="Type it messy. We'll help you say it kindly."></textarea>
+      <div class="row">
+        <button class="link" data-go="vent">Need to vent first?</button>
+        <button class="btn" data-go="say">Say it</button>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top: 16px">
+      <button class="tile" data-go="check">
+        <svg class="i" viewBox="0 0 24 24" stroke="#E6336E" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+        <strong>Check in</strong><span class="d">Am I ready? Is now a good time?</span>
+      </button>
+      <button class="tile" data-go="help">
+        <svg class="i" viewBox="0 0 24 24" stroke="#64BE94" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>
+        <strong>Help!</strong><span class="d">What to do if they go quiet.</span>
+      </button>
+    </div>
+    <div class="rule" style="margin-top: 24px">
+      <p class="eyebrow">Phrase of the day</p>
+      <p class="hand" id="phraseOfDay">If it hurts one of us, it doesn't work.</p>
+    </div>
+  </section>
+
+  <!-- CHECK IN -->
+  <section data-view="check" hidden>
+    <p class="eyebrow">Check in</p>
+    <h1>Are you ready to talk?</h1>
+    <div class="card">
+      <label class="check"><input type="checkbox" class="ck"> <span>My body feels calm enough. I'm not shaking, flushed or racing.</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>I know what I want to ask for, not just what I'm upset about.</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>They're not hungry, rushed, driving or about to leave.</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>I can hear "not right now" without it meaning "never."</span></label>
+      <label class="check" style="border-bottom: none"><input type="checkbox" class="ck"> <span>I'm talking to be understood, not to win.</span></label>
+    </div>
+    <p id="checkMsg" class="muted" style="margin-top: 16px">Check what's true. There's no wrong answer.</p>
+  </section>
+
+  <!-- VENT -->
+  <section data-view="vent" hidden>
+    <p class="eyebrow">Vent!</p>
+    <h1>Get it all out first.</h1>
+    <div class="card stack">
+      <label for="ventText">Say it the way you'd never say it out loud<small>No one sees this. Nothing gets sent.</small></label>
+      <textarea id="ventText" rows="7" placeholder="I am so sick of…"></textarea>
+      <div class="row">
+        <button class="link" id="ventClear">Clear it</button>
+        <button class="btn" data-go="say">Now make it kind</button>
+      </div>
+    </div>
+    <p class="note" style="margin-top: 14px">Soon: Vent! will turn your messy version into a brave, clean one for you.</p>
+  </section>
+
+  <!-- SAY IT -->
+  <section data-view="say" hidden>
+    <p class="eyebrow">Say it</p>
+    <h1>Four questions.<br>One clear message.</h1>
+    <form id="sayForm" class="stack">
+      <div class="card">
+        <label for="q1">What happened?<small>Just the facts, like a camera would see it.</small></label>
+        <input type="text" id="q1" placeholder="when you looked at your phone while I was talking">
+      </div>
+      <div class="card">
+        <label for="q2">How did you feel?<small>One or two words.</small></label>
+        <input type="text" id="q2" placeholder="lonely">
+      </div>
+      <div class="card">
+        <label for="q3">What do you need?<small>The thing underneath the feeling.</small></label>
+        <input type="text" id="q3" placeholder="to feel like I matter to you">
+      </div>
+      <div class="card">
+        <label for="q4">What are you asking for?<small>Something specific they can say yes to.</small></label>
+        <input type="text" id="q4" placeholder="put your phone down when we talk at dinner">
+      </div>
+      <button class="btn" type="submit" style="align-self: flex-end">Say it</button>
+    </form>
+    <div id="sayOut" class="card stack" style="margin-top: 16px" hidden>
+      <p class="eyebrow" style="margin: 0">Try saying it like this</p>
+      <div class="chips" role="group" aria-label="Version">
+        <button class="chip" data-tone="gentle" aria-pressed="true">Gentle</button>
+        <button class="chip" data-tone="direct" aria-pressed="false">Direct</button>
+        <button class="chip" data-tone="text" aria-pressed="false">As a text</button>
+      </div>
+      <p class="result hand" id="sayResult" style="font-size: 26px"></p>
+      <div class="row">
+        <button class="link" data-go="help">What if it doesn't land?</button>
+        <button class="btn" id="copyBtn" type="button">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section data-view="help" hidden>
+    <p class="eyebrow">Help!</p>
+    <h1>They shut down.<br>Now what?</h1>
+    <div class="card stack">
+      <h2>First, breathe.</h2>
+      <p class="muted" style="margin: 0">Going quiet often means they feel flooded or ashamed, not that they don't care. You can't control their reply. You can choose what you do while you wait.</p>
+    </div>
+    <div class="rule" style="margin-top: 20px">
+      <p class="eyebrow">Things you can say</p>
+      <div id="helpList"></div>
+    </div>
+    <div class="card" style="margin-top: 20px">
+      <h2>If you feel unsafe</h2>
+      <p class="muted" style="margin: 0">This app is for everyday hard conversations. If you're afraid of your partner, you deserve real support. In the US, call or text the National Domestic Violence Hotline at <a href="tel:18007997233">1-800-799-7233</a>, or text START to <a href="sms:88788">88788</a>. In an emergency, call 911.</p>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section data-view="learn" hidden>
+    <p class="eyebrow">Learn</p>
+    <h1>Words for hard moments.</h1>
+    <div class="chips" role="group" aria-label="Category" id="learnChips"></div>
+    <div id="learnList"></div>
+  </section>
+
+  <p class="note" style="margin-top: 40px">Say it is a communication tool, not therapy or counseling.</p>
+</main>
+
+<nav aria-label="Main">
+  <div class="inner">
+    <button data-go="check"><svg class="i" viewBox="0 0 24 24" stroke="#E6336E" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Check in</span></button>
+    <button data-go="vent"><svg class="i" viewBox="0 0 24 24" stroke="#64BE94" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg><span>Vent!</span></button>
+    <button data-go="say" class="center"><span class="disc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1E1D22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.5h6"/></svg></span><span>Say it</span></button>
+    <button data-go="help"><svg class="i" viewBox="0 0 24 24" stroke="#64BE94" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span>Help!</span></button>
+    <button data-go="learn"><svg class="i" viewBox="0 0 24 24" stroke="#E6336E" aria-hidden="true"><path d="M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg><span>Learn</span></button>
+  </div>
+</nav>
+
+<script>
+  // ---- Navigation (each screen has its own #address, so the back button works)
+  const views = [...document.querySelectorAll('[data-view]')];
+  function show(name) {
+    if (!views.some(v => v.dataset.view === name)) name = 'home';
+    views.forEach(v => v.hidden = v.dataset.view !== name);
+    document.querySelectorAll('nav button').forEach(b =>
+      b.dataset.go === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); location.hash = go.dataset.go; }
+  });
+  document.querySelector('.brand').addEventListener('click', () => location.hash = '');
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  // ---- Check in
+  const cks = [...document.querySelectorAll('.ck')];
+  cks.forEach(c => c.addEventListener('change', () => {
+    const n = cks.filter(c => c.checked).length;
+    document.getElementById('checkMsg').textContent =
+      n === 5 ? "You're ready. Go gently." :
+      n >= 3 ? "Almost there. Is there one thing you could wait for?" :
+      n > 0  ? "It's okay to wait. Waiting is not giving up." :
+               "Check what's true. There's no wrong answer.";
+  }));
+
+  // ---- Vent!
+  document.getElementById('ventClear').addEventListener('click', () => document.getElementById('ventText').value = '');
+
+  // ---- Say it: builds the message on this device; nothing is sent anywhere
+  let tone = 'gentle';
+  const val = id => document.getElementById(id).value.trim().replace(/[.!?]+$/, '');
+  function build() {
+    const [a, b, c, d] = ['q1', 'q2', 'q3', 'q4'].map(val);
+    const what = a || 'when that happened', feel = b || 'hurt', need = c || 'to feel close to you', ask = d || 'talk about it with me';
+    if (tone === 'direct') return `When ${what}, I felt ${feel}. I need ${need}. Would you ${ask}?`;
+    if (tone === 'text')   return `Hey, can I share something? When ${what}, I felt ${feel}. Could you ${ask}? ♥`;
+    return `I want to talk about something, and I want us to be on the same side. When ${what}, I felt ${feel}, because I need ${need}. Would you be willing to ${ask}?`;
+  }
+  const out = document.getElementById('sayOut'), res = document.getElementById('sayResult');
+  document.getElementById('sayForm').addEventListener('submit', e => {
+    e.preventDefault(); res.textContent = build(); out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.querySelectorAll('[data-tone]').forEach(chip => chip.addEventListener('click', () => {
+    tone = chip.dataset.tone;
+    document.querySelectorAll('[data-tone]').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    res.textContent = build();
+  }));
+  document.getElementById('copyBtn').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(res.textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Select and copy'; }
+    setTimeout(() => e.target.textContent = 'Copy', 1600);
+  });
+  // Carry the home draft into Vent!
+  document.getElementById('homeDraft').addEventListener('input', e => document.getElementById('ventText').value = e.target.value);
+
+  // ---- Help!
+  const helpLines = [
+    "I can see this is a lot. We can pause. I'll come back to it at 7.",
+    "I'm not mad at you. I just want us to figure this out together.",
+    "You don't have to have the answer right now.",
+    "Take your time. I'm not going anywhere.",
+    "I said that clumsily. Can I try again?"
+  ];
+  document.getElementById('helpList').innerHTML = helpLines.map(l => `<p class="hand phrase" style="font-size: 23px; margin: 0">${l}</p>`).join('');
+
+  // ---- Learn
+  const phrases = {
+    'Openers': [
+      "Is now a good time to talk about something that matters to me?",
+      "I want to bring something up, and I'm nervous about it.",
+      "Can I tell you something without you needing to fix it?"
+    ],
+    'Repair': [
+      "I got loud. That's not how I want to talk to you.",
+      "Can we start over? I'd like a do-over.",
+      "What I meant to say was…"
+    ],
+    'Boundaries': [
+      "I'm not willing to keep talking while we're yelling.",
+      "I'll come back to this when I can listen better.",
+      "That's a no for me, and I still love you."
+    ],
+    'Asking': [
+      "Would you be willing to…?",
+      "What would make that easier for you?",
+      "What would a yes look like for you?"
+    ]
+  };
+  let cat = 'Openers';
+  function renderLearn() {
+    document.getElementById('learnChips').innerHTML = Object.keys(phrases).map(k =>
+      `<button class="chip" aria-pressed="${k === cat}" data-cat="${k}">${k}</button>`).join('');
+    document.getElementById('learnList').innerHTML = phrases[cat].map(p =>
+      `<div class="phrase"><p class="hand" style="font-size: 23px">${p}</p></div>`).join('');
+  }
+  document.getElementById('learnChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderLearn(); }
+  });
+  renderLearn();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Say it
+
+A small web app for people who get anxious bringing up hard things with a partner. It helps you say it bravely, clearly and kindly. By Rikki Cloos.
+
+## The five areas
+
+- **Check in**: am I ready to talk, and is now a good time?
+- **Vent!**: get the messy version out first. Nothing is sent anywhere.
+- **Say it**: four questions that turn what happened into a clear, kind request.
+- **Help!**: what to say if they shut down, plus safety resources.
+- **Learn**: openers, repair lines, boundaries and asks.
+
+Everything runs in the browser. Nothing you type leaves your device.
+
+Say it is a communication tool, not therapy or counseling.
+
+## Putting it online
+
+In this repository on GitHub, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. After a minute or two the app is live at `https://<your-username>.github.io/say-it/`.
+
+On a phone, open that address and choose **Add to Home Screen** to get the app icon.
