@@ -117,11 +117,11 @@
 
   <!-- HOME -->
   <section data-view="home">
-    <p class="eyebrow">Hi there</p>
+    <p class="eyebrow">Hey, friend</p>
     <h1>What do you need<br>to say?</h1>
     <div class="card stack">
       <label for="homeDraft" hidden>What's on your mind</label>
-      <textarea id="homeDraft" class="draft" placeholder="Type it messy. We'll help you say it kindly."></textarea>
+      <textarea id="homeDraft" class="draft" placeholder="Type it messy. No judgment here! We'll make it clear together."></textarea>
       <p id="wordCount" class="note" style="margin: 0; text-align: right" aria-live="polite"></p>
       <div id="wordWarn" role="status" hidden style="border-left: 3px solid #E6336E; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.45">
         <b>Too many words can flood and confuse your partner!</b> If you can't say it clearly in a few sentences, it can help to boil your message down to the most important points so they can really process it.
@@ -141,7 +141,7 @@
         <strong>Help!</strong><span class="d">What to do if they go quiet.</span>
       </button>
     </div>
-    <a href="#kind" class="link" style="display: block; margin-top: 8px; color: #64BE94; text-decoration: none">Being hard on yourself? Start here →</a>
+    <a href="#kind" class="link" style="display: block; margin-top: 8px; color: #64BE94; text-decoration: none">Being a little hard on yourself? Start here →</a>
     <div class="rule" style="margin-top: 12px">
       <p class="eyebrow">Phrase of the day</p>
       <p class="hand" id="phraseOfDay">If it hurts one of us, it doesn't work.</p>
@@ -151,20 +151,20 @@
   <!-- CHECK IN -->
   <section data-view="check" hidden>
     <p class="eyebrow">Check in</p>
-    <h1>Are you ready to talk?</h1>
+    <h1>Okay, real talk:<br>are you ready?</h1>
     <div class="card">
-      <label class="check"><input type="checkbox" class="ck"> <span>My body feels calm enough. I'm not shaking, flushed or racing.</span></label>
-      <label class="check"><input type="checkbox" class="ck"> <span>I know what I want to ask for, not just what I'm upset about.</span></label>
-      <label class="check"><input type="checkbox" class="ck"> <span>They're not hungry, rushed, driving or about to leave.</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>My body feels calm enough. (No shaking, no hot cheeks, no racing heart.)</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>I know what I'm actually asking for, not just what I'm upset about.</span></label>
+      <label class="check"><input type="checkbox" class="ck"> <span>They're not hungry, rushed, driving or halfway out the door.</span></label>
       <label class="check"><input type="checkbox" class="ck"> <span>I'm ready to hear their side too, even if it's hard to hear.</span></label>
       <label class="check" style="border-bottom: none"><input type="checkbox" class="ck"> <span>I'm not trying to convince my partner that I'm right and they're wrong. Neither of us is better or worse. We just have different views and needs.</span></label>
     </div>
-    <p id="checkMsg" class="muted" style="margin-top: 16px">Check what's true. There's no wrong answer.</p>
+    <p id="checkMsg" class="muted" style="margin-top: 16px">Check what's true. Honestly, there's no wrong answer here.</p>
     <details class="why card">
       <summary>Why check in first?</summary>
       <div class="body">
         <blockquote class="rq" style="margin: 0 0 14px"><p>“The very first step toward not being controlled by the sensations that pass through our minds is simply noticing them and naming them.”</p><span>— Rikki Cloos</span></blockquote>
-        <p><b>Calm body.</b> Hard conversations are mostly about feelings, not facts. Feelings you haven't sorted out tend to leak into the talk as blame or sarcasm, even when you're trying to stick to the issue.</p>
+        <p><b>Calm body.</b> Here's the thing: hard conversations are mostly about feelings, not facts. And feelings you haven't sorted out have a sneaky way of leaking in as blame or sarcasm (even when you're trying so hard to stick to the issue).</p>
         <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 5</span>
         <p style="margin-top: 10px"><b>Know your ask.</b> Before raising something, it helps to know your purpose. What do you actually hope will change? Without that, the talk can turn into a list of complaints.</p>
         <span class="src">Stone, Patton &amp; Heen, Difficult Conversations; Rosenberg, Nonviolent Communication, ch. 6</span>
@@ -180,13 +180,13 @@
   <section data-view="vent" hidden>
     <p class="eyebrow">Vent!</p>
     <h1>Your anger is<br>trying to tell you something.</h1>
-    <p class="muted" style="margin: -8px 0 20px">Anger isn't bad. It's a signal that something you need isn't happening, or that a line got crossed. Let's find out what yours is pointing to.</p>
+    <p class="muted" style="margin: -8px 0 20px">First things first: anger isn't bad! It's a messenger. It shows up when something you need isn't happening, or when a line got crossed. So let's find out what yours is trying to tell you.</p>
     <blockquote class="rq" style="margin: -8px 0 20px"><p>“It’s okay to need things.”</p><span>— Rikki Cloos</span></blockquote>
 
     <!-- Step 1 -->
     <div class="card stack">
       <p class="eyebrow" style="margin: 0">1 · Let it out</p>
-      <label for="ventText">Say it the way you'd never say it out loud<small>No one sees this. Nothing gets sent or saved.</small></label>
+      <label for="ventText">Go ahead. Say it the way you'd never say it out loud.<small>No one sees this. Nothing gets sent or saved. Promise.</small></label>
       <textarea id="ventText" rows="7" placeholder="I am so sick of…"></textarea>
       <div class="row">
         <button class="link" id="ventClear" type="button">Clear it</button>
@@ -208,7 +208,7 @@
     </div>
 
     <div class="card stack" id="ventCritic" style="margin-top: 16px" hidden>
-      <p style="margin: 0"><b>Some of that anger is pointed at you.</b> Words like <span id="ventCriticWords"></span> are your inner critic talking. You deserve the same kindness you'd give a friend.</p>
+      <p style="margin: 0"><b>Oof. Some of that anger is pointed at you.</b> Words like <span id="ventCriticWords"></span> are your inner critic talking, and it isn't being fair. You deserve the same kindness you'd give a friend.</p>
       <a href="#kind" class="link" style="text-decoration: none; color: #64BE94; padding: 4px 0">Be kind to yourself first →</a>
     </div>
     <div class="card stack" id="ventCrisis" style="margin-top: 16px" hidden>
@@ -219,9 +219,9 @@
     <!-- Step 2 -->
     <div class="card stack" id="ventStep2" style="margin-top: 16px" hidden>
       <p class="eyebrow" style="margin: 0">2 · Notice the stories</p>
-      <p style="margin: 0">These words are your anger's <i>judgments</i>: stories about who they are. They're normal, and they're clues, but they're also what makes people defend instead of listen.</p>
+      <p style="margin: 0">These words are your anger's <i>judgments</i>: little stories about who they are. Totally normal! They make great clues. They're also exactly what makes people defend instead of listen.</p>
       <div class="chips" id="ventJudgments"></div>
-      <p class="note" id="ventNoJudg" style="margin: 0" hidden>No big judgment words. Nice. Keep going.</p>
+      <p class="note" id="ventNoJudg" style="margin: 0" hidden>No big judgment words. Nice work! Keep going.</p>
       <details class="why">
         <summary>Why look at these?</summary>
         <div class="body">
@@ -234,7 +234,7 @@
     <!-- Step 3 -->
     <div class="card stack" id="ventStep3" style="margin-top: 16px" hidden>
       <p class="eyebrow" style="margin: 0">3 · Find the need</p>
-      <p style="margin: 0">What is your anger protecting? The green ones are what your vent seems to point to. Tap the <b>one or two</b> that feel most true. Picking is the important part.</p>
+      <p style="margin: 0">So what is your anger protecting? The green ones are what your vent seems to point to. Tap the <b>one or two</b> that feel most true. (Take your time with this part. It's the important one!)</p>
       <blockquote class="rq" style="margin: 0"><p>“…every argument, conflict, complaint, and criticism is a fumbled attempt to ask, ‘Do I matter to you?’”</p><span>— Rikki Cloos</span></blockquote>
       <div class="chips" id="ventNeeds" role="group" aria-label="Needs"></div>
       <label class="check" style="border-bottom: none; padding-bottom: 0"><input type="checkbox" id="ventCrossed"> <span>I've already told them this, and it keeps happening. A line got crossed.</span></label>
@@ -305,7 +305,7 @@
         </details>
       </div>
       <div class="card">
-        <label for="q2">How did you feel?<small>One or two words.</small></label>
+        <label for="q2">How did you feel?<small>Just one or two words. (Watch out for "like" and "that." They sneak thoughts in!)</small></label>
         <input type="text" id="q2" placeholder="lonely">
         <details class="why">
           <summary>Why?</summary>
@@ -385,14 +385,14 @@
       <div class="stack" id="doorways"></div>
       <div class="card stack" style="margin-top: 24px; border: 1px solid #333238">
         <p class="eyebrow" style="margin: 0">Want a human in your corner?</p>
-        <p style="margin: 0">Some things are bigger than an app. Rikki Cloos is a relationship coach who helps people say hard things bravely and clearly.</p>
+        <p style="margin: 0">Some things are bigger than an app, and that's okay! I'm Rikki, a relationship coach, and I help people say hard things bravely and clearly.</p>
         <a class="btn" href="https://scheduler.zoom.us/rikki-cloos/intro" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; align-self: flex-start; text-decoration: none">Book a free 30-minute intro call</a>
-        <p class="note" style="margin: 0">No pressure. It's just a chance to see if coaching is a good fit.</p>
+        <p class="note" style="margin: 0">No pressure at all. It's just a chance to see if we're a good fit.</p>
       </div>
 
       <div class="card stack" style="margin-top: 24px">
         <h2 style="margin: 0">If it keeps getting worse</h2>
-        <p class="muted" style="margin: 0">Sometimes the kindest thing is a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
+        <p class="muted" style="margin: 0">Sometimes the kindest thing you can do (for both of you!) is set a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
         <p class="hand" style="font-size: 23px">If we're yelling, I'm going to step outside and come back in twenty minutes.</p>
         <blockquote class="rq" style="margin: 0"><p>“Practice saying ‘no’ without further explanation. You don’t need to defend any of the reasons why you do or do not want to do something.”</p><span>— Rikki Cloos</span></blockquote>
         <details class="why">
@@ -421,7 +421,7 @@
 
       <!-- Beat 1: breathe -->
       <div class="beat" data-beat="0">
-        <h1>First, just breathe.</h1>
+        <h1>Breathe with me,<br>my friend.</h1>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px 0 28px">
           <div class="breath" aria-hidden="true"></div>
           <p id="breathWord" style="margin: 0; font-size: 18px; font-weight: 500" aria-live="polite">Breathe in…</p>
@@ -431,8 +431,8 @@
 
       <!-- Beat 2: it's okay to want to talk -->
       <div class="beat" data-beat="1" hidden>
-        <h1>It's okay to want to talk.</h1>
-        <p style="font-size: 17px">Wanting to talk things through isn't needy or too much. Two people being willing to talk about hard things is part of a healthy relationship.</p>
+        <h1>It is so okay<br>to want to talk.</h1>
+        <p style="font-size: 17px">Wanting to talk things through isn't needy, and it isn't too much. Two people who are willing to talk about hard things? That's what a healthy relationship looks like.</p>
         <p class="hand" style="font-size: 26px; margin: 20px 0 24px">My need to be heard is real. It's not a problem to fix.</p>
         <blockquote class="rq" style="margin: 0 0 24px"><p>“You build intimacy with someone by letting them see the real you.”</p><span>— Rikki Cloos</span></blockquote>
       </div>
@@ -440,7 +440,7 @@
       <!-- Beat 3: you can't force it -->
       <div class="beat" data-beat="2" hidden>
         <h1>You can't make them talk.</h1>
-        <p style="font-size: 17px">That's hard, and it's also a relief: their silence isn't yours to fix. When someone goes quiet or pulls away, it's often because they feel overwhelmed or ashamed, not because they're trying to hurt you.</p>
+        <p style="font-size: 17px">I know. That one stings. But it's kind of a relief, too, isn't it? Their silence isn't yours to fix. And when someone goes quiet or pulls away, it's usually because they're overwhelmed or ashamed, not because they're trying to hurt you.</p>
         <blockquote class="rq" style="margin: 16px 0 0"><p>“This fear arises from the fact that closeness and love hasn’t been a safe experience for them in the past.”</p><span>— Rikki Cloos</span></blockquote>
         <details class="why card" style="margin: 16px 0 24px">
           <summary>Why would they shut down?</summary>
@@ -483,8 +483,8 @@
     <p class="eyebrow" style="margin-top: 8px">What are they thinking!?</p>
     <h1>Another way<br>to see it.</h1>
     <div class="card stack">
-      <p style="margin: 0">No one can know what's in someone else's head. These are <b>possibilities</b>, based on what we know about <b>distant partners</b>: people who learned to protect a tender heart by keeping a little distance.</p>
-      <p class="muted" style="margin: 0">Use them to stay curious, not to diagnose. Understanding them doesn't mean you stop needing what you need.</p>
+      <p style="margin: 0">Okay, honest moment: no one can read minds. (Wouldn't that be nice?) But here are some <b>possibilities</b>, based on what we know about <b>distant partners</b>: people who learned to protect a tender heart by keeping a little distance.</p>
+      <p class="muted" style="margin: 0">Use these to stay curious, not to diagnose. And understanding them doesn't mean you stop needing what you need. Both things matter.</p>
       <blockquote class="rq" style="margin: 0"><p>“…they sadly find themselves battling feelings of discomfort and even fear when faced with the very closeness they seek.”</p><span>— Rikki Cloos</span></blockquote>
       <details class="why">
         <summary>Where does this come from?</summary>
@@ -512,7 +512,7 @@
     <blockquote class="rq" style="margin: -8px 0 20px"><p>“Your anxiety is lying to you.”</p><span>— Rikki Cloos</span></blockquote>
 
     <div class="card stack">
-      <label for="criticText">What is the voice in your head saying right now?<small>Write it exactly, even if it's harsh.</small></label>
+      <label for="criticText">What's that mean little voice in your head saying right now?<small>Write it exactly, even if it's harsh. (Especially if it's harsh.)</small></label>
       <textarea id="criticText" rows="3" placeholder="I'm too much. I always ruin things."></textarea>
       <label for="friendText" style="margin-top: 6px">Now imagine a friend you love said that about themselves. What would you say to them?</label>
       <textarea id="friendText" rows="3" placeholder="You're not too much. You're hurting, and you're trying."></textarea>
@@ -526,7 +526,7 @@
 
     <p class="eyebrow" style="margin: 28px 0 10px">A self-compassion break</p>
     <div class="card stack">
-      <p class="muted" style="margin: 0">Put a hand on your heart, or anywhere that feels comforting. Then say each line to yourself.</p>
+      <p class="muted" style="margin: 0">Put a hand on your heart (or anywhere that feels comforting). I know, it might feel a little silly at first! Then say each line to yourself, slowly.</p>
       <div>
         <p class="hand" style="font-size: 25px; margin: 8px 0 4px">This is really hard right now.</p>
         <p class="note" style="margin: 0">Notice the pain without pushing it away or making it bigger.</p>
@@ -552,7 +552,7 @@
     </div>
 
     <div class="card stack" style="margin-top: 16px">
-      <p style="margin: 0"><b>Kind isn't the same as soft.</b> Being gentle with yourself doesn't mean letting yourself off the hook. It's what gives you the steadiness to say the brave thing.</p>
+      <p style="margin: 0"><b>Kind isn't the same as soft.</b> Being gentle with yourself doesn't mean letting yourself off the hook. Honestly? It's what gives you the steadiness to say the brave thing.</p>
       <blockquote class="rq" style="margin: 0"><p>“Being allowed to be bad at something also helps us to learn and grow through our mistakes.”</p><span>— Rikki Cloos</span></blockquote>
       <a href="#say" class="link" style="text-decoration: none; color: #64BE94; padding: 4px 0">Ready to say it →</a>
     </div>
@@ -607,9 +607,9 @@
   cks.forEach(c => c.addEventListener('change', () => {
     const n = cks.filter(c => c.checked).length;
     document.getElementById('checkMsg').textContent =
-      n === 5 ? "You're ready. Go gently." :
-      n >= 3 ? "Almost there. Is there one thing you could wait for?" :
-      n > 0  ? "It's okay to wait. Waiting is not giving up." :
+      n === 5 ? "Look at you! You're ready. Go gently, friend." :
+      n >= 3 ? "So close! Is there one thing you could wait on?" :
+      n > 0  ? "It's okay to wait. Waiting isn't giving up. It's setting yourself up to be heard." :
                "Check what's true. There's no wrong answer.";
   }));
 
@@ -646,22 +646,22 @@
   // ---- Help! : pick a doorway, then four short beats
   const DOORS = [
     { id: 'shutdown', q: '“I’m going to give myself some time to calm down, then choose how I’d like to handle this.”', t: 'They shut down mid-talk', d: 'I brought something up and they went blank.',
-      now: "Pause it on purpose.", lead: "Pushing through usually makes shutting down worse. Calling a pause, with a time to come back, tells them you're not giving up and not chasing.",
+      now: "Pause it on purpose.", lead: "I know it's tempting to push through (you're SO close to being understood!), but that usually makes shutting down worse. Calling a pause, with a time to come back, tells them you're not giving up and you're not chasing.",
       say: "I can see this is a lot right now. Let's stop for tonight. Can we come back to it tomorrow after dinner?",
       do: ["Take real space, at least twenty minutes. Do something that calms your body.", "Come back at the time you said. That's what builds trust."],
       src: "Stone, Patton & Heen, Difficult Conversations, ch. 6" },
     { id: 'quiet', q: '“Emotions (even negative ones!) need to be okay for everyone to have from time to time.”', t: "They've gone quiet on me", d: "They're cold, distant or acting like nothing happened.",
-      now: "Name it once. Then don't chase.", lead: "Saying what you notice, once and kindly, leaves the door open without pressure. Chasing (more texts, more questions) usually pushes an overwhelmed person further away.",
+      now: "Name it once. Then don't chase.", lead: "Say what you notice, once and kindly. That leaves the door open without any pressure. I know the urge to chase is strong (one more text, one more question...), but chasing usually pushes an overwhelmed person further away.",
       say: "I've noticed you've been quiet since this morning. I'm not upset with you. I'm here when you're ready to talk.",
       do: ["Then go do something for yourself. Their mood doesn't have to set yours.", "If it lasts for days, it's okay to say plainly that the silence is hard for you."],
       src: "Rosenberg, Nonviolent Communication, ch. 3 & 6" },
     { id: 'refuse', q: '“Their resistance to you voicing your needs doesn’t mean that your needs are wrong.”', t: "They won't talk about it", d: "I keep trying and they keep changing the subject or saying no.",
-      now: "Ask for a time, not right now.", lead: "\"Let's talk later\" can feel like a brush-off. Asking for a specific time turns it into a real plan, and shows them you're not going to ambush them.",
+      now: "Ask for a time, not right now.", lead: "\"Let's talk later\" can feel like a total brush-off, right? Asking for a specific time turns it into a real plan, and it shows them you're not going to ambush them.",
       say: "I hear that you don't want to talk about this right now. It matters to me, so I'd like us to pick a time this week. When works for you?",
       do: ["If it keeps getting pushed off, that's information. You can decide what you'll do, like asking to talk with a couples counselor together.", "Keep it about your action, not a threat. Then follow through."],
       src: "Rosenberg, Nonviolent Communication, ch. 6; Tawwab, Set Boundaries, Find Peace" },
     { id: 'gone', q: '“…the healthiest relationships include two partners who are good at taking care of themselves and connecting with each other.”', t: 'They disappeared', d: "They left, or they're not answering my texts or calls.",
-      now: "Send one message. Then let go.", lead: "One clear, calm message does more than ten anxious ones. You can't control when they come back. You can control how you treat yourself while you wait.",
+      now: "Send one message. Then let go.", lead: "One clear, calm message does more than ten worried ones. (Ask me how I know!) You can't control when they come back, but you can control how you treat yourself while you wait.",
       say: "I'm not going to keep texting. I'd like to know you're okay, and I want to talk when you're back.",
       do: ["Put the phone in another room for a while. Call a friend, take a walk, eat something.", "When they're back, it's okay to say that disappearing is hard for you, and ask what would help next time."],
       src: "Tawwab, Set Boundaries, Find Peace" }
@@ -747,13 +747,13 @@
       q: "…every argument, conflict, complaint, and criticism is a fumbled attempt to ask, ‘Do I matter to you?’", src: "Rikki Cloos" },
     { t: "Your side of the street", by: "Rikki Cloos", body: "You can't control your partner. You can take good care of yourself: your body, your feelings, your own life. That takes pressure off both of you and leaves room for closeness.",
       q: "…the healthiest relationships include two partners who are good at taking care of themselves and connecting with each other.", src: "Rikki Cloos" },
-    { t: "Start with small asks", by: "Rikki Cloos", body: "If speaking up feels terrifying, practice on little things first. Every small ask builds the muscle for the big ones.",
+    { t: "Start with small asks", by: "Rikki Cloos", body: "If speaking up feels terrifying (been there!), practice on little things first. Every small ask builds the muscle for the big ones.",
       q: "Practice making small declarations and see how they feel.", yes: "I'm having a really bad day. Could I have a hug?", src: "Rikki Cloos" },
     { t: "Guilt isn't shame", by: "Rikki Cloos", body: "Guilt can help you repair something you did. Shame tells you that you are the problem, and it gets in the way of every effort to grow. Self-compassion is the way through it.",
       q: "While the feeling of guilt tells us that we did something bad, the feeling of shame tells us that we are bad.", src: "Rikki Cloos" },
     { t: "Say what a camera would see", by: R, body: "The first step of Nonviolent Communication is separating what happened from your judgment of it. When the two get mixed, people hear criticism and start defending themselves instead of listening.",
       no: "You never listen to me.", yes: "Twice tonight I started talking and you picked up your phone.", src: "Nonviolent Communication, ch. 3" },
-    { t: "\"I feel like…\" is usually a thought", by: R, body: "When \"I feel\" is followed by that, like or you, what comes next is usually a thought, not a feeling. Words like ignored, abandoned or manipulated describe what you think the other person did. Naming your actual feeling is more honest and much harder to argue with.",
+    { t: "\"I feel like…\" is usually a thought", by: R, body: "Sneaky one! When \"I feel\" is followed by that, like or you, what comes next is usually a thought, not a feeling. Words like ignored, abandoned or manipulated describe what you think the other person did. Naming your actual feeling is more honest and much harder to argue with.",
       no: "I feel like you don't care about me.", yes: "I feel lonely and hurt.", src: "Nonviolent Communication, ch. 4" },
     { t: "Feelings point to needs", by: R, body: "What someone does can spark your feelings, but the feeling comes from a need of yours: connection, respect, rest, trust. Needs are universal and don't name a specific person or action. When you link a feeling to a need, it's easier for the other person to respond with care instead of guilt.",
       no: "You make me so angry.", yes: "I'm frustrated because I need to feel like we're a team.", src: "Nonviolent Communication, ch. 5" },
