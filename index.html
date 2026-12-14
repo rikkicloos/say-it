@@ -112,6 +112,10 @@
     <div class="card stack">
       <label for="homeDraft" hidden>What's on your mind</label>
       <textarea id="homeDraft" class="draft" placeholder="Type it messy. We'll help you say it kindly."></textarea>
+      <p id="wordCount" class="note" style="margin: 0; text-align: right" aria-live="polite"></p>
+      <div id="wordWarn" role="status" hidden style="border-left: 3px solid #E6336E; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.45">
+        <b>Too many words can flood and confuse your partner!</b> If you can't say it clearly in a few sentences, it can help to boil your message down to the most important points so they can really process it.
+      </div>
       <div class="row">
         <button class="link" data-go="vent">Need to vent first?</button>
         <button class="btn" data-go="say">Say it</button>
@@ -747,6 +751,18 @@
     catch { e.target.textContent = 'Select and copy'; }
     setTimeout(() => e.target.textContent = 'Copy', 1600);
   });
+
+  // ---- Word limit on the home box: a gentle nudge, not a hard stop
+  const WORD_LIMIT = 75;
+  const homeDraft = document.getElementById('homeDraft');
+  function countWords() {
+    const n = (homeDraft.value.trim().match(/\S+/g) || []).length;
+    const wc = document.getElementById('wordCount');
+    wc.textContent = n ? `${n} / ${WORD_LIMIT} words` : '';
+    wc.style.color = n > WORD_LIMIT ? '#E6336E' : '';
+    document.getElementById('wordWarn').hidden = n <= WORD_LIMIT;
+  }
+  homeDraft.addEventListener('input', countWords);
 </script>
 </body>
 </html>
