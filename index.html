@@ -160,16 +160,102 @@
   <!-- VENT -->
   <section data-view="vent" hidden>
     <p class="eyebrow">Vent!</p>
-    <h1>Get it all out first.</h1>
+    <h1>Your anger is<br>trying to tell you something.</h1>
+    <p class="muted" style="margin: -8px 0 20px">Anger isn't bad. It's a signal that something you need isn't happening, or that a line got crossed. Let's find out what yours is pointing to.</p>
+
+    <!-- Step 1 -->
     <div class="card stack">
-      <label for="ventText">Say it the way you'd never say it out loud<small>No one sees this. Nothing gets sent.</small></label>
+      <p class="eyebrow" style="margin: 0">1 · Let it out</p>
+      <label for="ventText">Say it the way you'd never say it out loud<small>No one sees this. Nothing gets sent or saved.</small></label>
       <textarea id="ventText" rows="7" placeholder="I am so sick of…"></textarea>
       <div class="row">
-        <button class="link" id="ventClear">Clear it</button>
-        <button class="btn" data-go="say">Now make it kind</button>
+        <button class="link" id="ventClear" type="button">Clear it</button>
+        <button class="btn" id="ventGo" type="button">What's it pointing to?</button>
       </div>
+      <details class="why">
+        <summary>Why let it out first?</summary>
+        <div class="body">
+          <p>Rosenberg's first step with anger is to stop and breathe before saying anything to the other person, so you're not blaming or punishing them in the heat of it. Writing it here gives the anger somewhere to go while you get to what's underneath.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 10: Expressing Anger Fully</span>
+        </div>
+      </details>
     </div>
-    <p class="note" style="margin-top: 14px">Soon: Vent! will turn your messy version into a brave, clean one for you.</p>
+
+    <!-- Safety -->
+    <div class="card stack" id="ventSafety" style="margin-top: 16px" hidden>
+      <h2 style="margin: 0">Your safety comes first</h2>
+      <p class="muted" style="margin: 0">Some of what you wrote sounds like you might be afraid, or that someone got physical. That's not a communication problem, and you don't have to find the right words to fix it. In the US, you can call or text the National Domestic Violence Hotline at <a href="tel:18007997233">1-800-799-7233</a> or text START to <a href="sms:88788">88788</a>. If you're in danger right now, call 911.</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card stack" id="ventStep2" style="margin-top: 16px" hidden>
+      <p class="eyebrow" style="margin: 0">2 · Notice the stories</p>
+      <p style="margin: 0">These words are your anger's <i>judgments</i>: stories about who they are. They're normal, and they're clues, but they're also what makes people defend instead of listen.</p>
+      <div class="chips" id="ventJudgments"></div>
+      <p class="note" id="ventNoJudg" style="margin: 0" hidden>No big judgment words. Nice. Keep going.</p>
+      <details class="why">
+        <summary>Why look at these?</summary>
+        <div class="body">
+          <p>Rosenberg teaches that the heat of anger comes from our thoughts of blame and judgment ("he's so selfish," "she should know"). He doesn't say to bury them. He says to notice them, without judging yourself for having them, and then ask what need each one is really about.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 10: Expressing Anger Fully</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card stack" id="ventStep3" style="margin-top: 16px" hidden>
+      <p class="eyebrow" style="margin: 0">3 · Find the need</p>
+      <p style="margin: 0">What is your anger protecting? The green ones are what your vent seems to point to. Tap the <b>one or two</b> that feel most true. Picking is the important part.</p>
+      <div class="chips" id="ventNeeds" role="group" aria-label="Needs"></div>
+      <label class="check" style="border-bottom: none; padding-bottom: 0"><input type="checkbox" id="ventCrossed"> <span>I've already told them this, and it keeps happening. A line got crossed.</span></label>
+      <details class="why">
+        <summary>Why needs?</summary>
+        <div class="body">
+          <p>Under every judgment is a need that isn't being met. "He never listens" is really a need to be heard. "She does whatever she wants" is often a need to be included. Once you name the need, you know exactly what to ask for.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 5 &amp; 10</span>
+          <p style="margin-top: 10px">When the same thing keeps happening after you've spoken up, your anger may be pointing to a boundary. Ignoring that tends to turn into resentment.</p>
+          <span class="src">Tawwab, Set Boundaries, Find Peace</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card stack" id="ventStep4" style="margin-top: 16px" hidden>
+      <p class="eyebrow" style="margin: 0">4 · Say it clearly</p>
+      <p style="margin: 0">Not softer. Clearer. So they understand exactly what you need.</p>
+      <div>
+        <label for="vFact">What happened?<small>Just the facts. Leave the judgment words in step 2.</small></label>
+        <input type="text" id="vFact" placeholder="you made plans for Saturday without asking me">
+      </div>
+      <div>
+        <label for="vAsk">What are you asking for?<small>Specific. Something they can actually do.</small></label>
+        <input type="text" id="vAsk" placeholder="check with me before you commit us to anything">
+      </div>
+      <div id="vActionWrap" hidden>
+        <label for="vAction">If it happens again, what will <i>you</i> do?<small>Your action, not a punishment.</small></label>
+        <input type="text" id="vAction" placeholder="say no to plans I wasn't asked about">
+      </div>
+      <button class="btn" id="ventBuild" type="button" style="align-self: flex-end">Show me</button>
+      <div id="ventOut" hidden>
+        <p class="eyebrow" style="margin: 8px 0 6px">Say it like this</p>
+        <p class="hand result" id="ventResult" style="font-size: 26px"></p>
+        <div class="row">
+          <button class="link" data-go="help" type="button">What if they shut down?</button>
+          <button class="btn" id="ventCopy" type="button">Copy</button>
+        </div>
+      </div>
+      <details class="why">
+        <summary>Why this works</summary>
+        <div class="body">
+          <p><b>It names the anger.</b> You don't have to hide that you're angry. Rosenberg's last step is to say your feelings and the needs that aren't being met, out loud.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 10</span>
+          <p style="margin-top: 10px"><b>It puts the need in the middle.</b> Your partner can argue with "you're selfish." It's much harder to argue with "I need to be included."</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 5</span>
+          <p style="margin-top: 10px"><b>It's direct and short.</b> No over-explaining and no apologizing for having a need. If a line keeps getting crossed, you say what <i>you</i> will do, and then do it.</p>
+          <span class="src">Tawwab, Set Boundaries, Find Peace</span>
+        </div>
+      </details>
+    </div>
   </section>
 
   <!-- SAY IT -->
@@ -342,7 +428,7 @@
   }));
 
   // ---- Vent!
-  document.getElementById('ventClear').addEventListener('click', () => document.getElementById('ventText').value = '');
+  // (Vent! logic is further down)
 
   // ---- Say it: builds the message on this device; nothing is sent anywhere
   let tone = 'gentle';
@@ -467,6 +553,85 @@
     const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderLearn(); }
   });
   renderLearn();
+
+  // ---- Vent! : anger -> judgments -> needs -> clear statement. Runs on this device only.
+  const NEEDS = [
+    { n: 'to be heard',        k: ['listen', 'ignor', 'phone', 'interrupt', 'tune out', 'tuned out', "doesn't hear", "don't hear", 'respond', 'answer me', 'talk to me', 'talking to me'] },
+    { n: 'to matter to you',   k: ['forgot', 'forget', 'priority', 'care', 'birthday', 'anniversary', 'cancel', 'last on', 'everyone else', 'friends first'] },
+    { n: 'support',            k: ['help', 'alone', 'by myself', 'on my own', 'everything', 'kids', 'house', 'chore', 'dishes', 'laundry', 'clean', 'cook'] },
+    { n: 'fairness',           k: ['do it all', 'everything', 'chore', 'dishes', 'laundry', 'share', 'equal', 'fair', 'my turn', 'his turn', 'her turn'] },
+    { n: 'respect',            k: ['yell', 'scream', 'rude', 'disrespect', 'mock', 'eye roll', 'rolled his eyes', 'rolled her eyes', 'talk down', 'talked down', 'called me', 'insult', 'swear', 'cuss', 'condescend'] },
+    { n: 'honesty',            k: ['lie', 'lied', 'lying', 'hide', 'hid', 'secret', 'truth', 'behind my back'] },
+    { n: 'trust',              k: ['lie', 'lied', 'cheat', 'texting', 'hide', 'hid', 'trust', 'behind my back', 'promise'] },
+    { n: 'reliability',        k: ['late', 'promise', 'said he would', 'said she would', 'said you would', 'again', 'forgot', 'flake', 'follow through', 'never does'] },
+    { n: 'connection',         k: ['distant', 'cold', 'shut down', 'shuts down', 'silent', 'silence', 'quiet', 'lonely', 'withdraw', 'wall', 'disconnect', 'roommates', 'stonewall'] },
+    { n: 'affection',          k: ['touch', 'hug', 'kiss', 'sex', 'affection', 'cuddle', 'intimacy', 'intimate'] },
+    { n: 'to be included',     k: ['decide', 'decided', 'without asking', 'without me', 'money', 'spent', 'spend', 'bought', 'plans', 'made plans', 'didn\'t ask', 'never asks'] },
+    { n: 'rest',               k: ['tired', 'exhausted', 'sleep', 'break', 'burnt out', 'burned out', 'drained'] },
+    { n: 'appreciation',       k: ['thank', 'notice', 'appreciat', 'take me for granted', 'taken for granted', 'unseen', 'invisible'] },
+    { n: 'safety',             k: [] }
+  ];
+  const JUDGMENTS = ['always', 'never', 'selfish', 'lazy', 'ridiculous', 'stupid', 'useless', 'idiot', 'inconsiderate', 'immature', 'pathetic',
+    'typical', 'every time', 'unbelievable', 'should', "doesn't care", "don't care", 'clueless', 'narcissist', 'jerk', 'childish', 'so dumb', 'worthless', 'such a', "you're so", "he's so", "she's so"];
+  const DANGER = ['hit me', 'hits me', 'hurt me', 'punch', 'slap', 'shove', 'pushed me', 'choke', 'grabbed me', 'threw', 'threaten', 'afraid of him', 'afraid of her', 'scared of him', 'scared of her', 'kill', 'weapon', 'gun'];
+
+  const ventText = document.getElementById('ventText');
+  let picked = new Set();
+  const lc = () => ' ' + ventText.value.toLowerCase().replace(/[’]/g, "'") + ' ';
+
+  function renderNeeds(suggested) {
+    document.getElementById('ventNeeds').innerHTML = NEEDS.map(x => {
+      const on = picked.has(x.n), hint = suggested.has(x.n);
+      return `<button type="button" class="chip" data-need="${x.n}" aria-pressed="${on}" style="${hint && !on ? 'border-color: #64BE94; color: #64BE94' : ''}">${x.n}</button>`;
+    }).join('');
+  }
+  let suggested = new Set();
+  document.getElementById('ventGo').addEventListener('click', () => {
+    const t = lc();
+    if (!t.trim()) { ventText.focus(); return; }
+    document.getElementById('ventSafety').hidden = !DANGER.some(w => t.includes(w));
+    const found = [...new Set(JUDGMENTS.filter(w => t.includes(w)))];
+    document.getElementById('ventJudgments').innerHTML = found.map(w => `<span class="chip" style="display: inline-flex; align-items: center; cursor: default">"${w}"</span>`).join('');
+    document.getElementById('ventNoJudg').hidden = found.length > 0;
+    suggested = new Set(NEEDS.filter(x => x.k.some(w => t.includes(w))).map(x => x.n));
+    picked = new Set();
+    renderNeeds(suggested);
+    ['ventStep2', 'ventStep3', 'ventStep4'].forEach(id => document.getElementById(id).hidden = false);
+    document.getElementById('ventStep2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('ventNeeds').addEventListener('click', e => {
+    const b = e.target.closest('[data-need]'); if (!b) return;
+    const n = b.dataset.need;
+    picked.has(n) ? picked.delete(n) : picked.add(n);
+    if (n === 'safety' && picked.has(n)) document.getElementById('ventSafety').hidden = false;
+    renderNeeds(suggested);
+  });
+  document.getElementById('ventCrossed').addEventListener('change', e => document.getElementById('vActionWrap').hidden = !e.target.checked);
+  document.getElementById('ventClear').addEventListener('click', () => {
+    ventText.value = ''; picked.clear();
+    ['ventStep2', 'ventStep3', 'ventStep4', 'ventSafety', 'ventOut'].forEach(id => document.getElementById(id).hidden = true);
+  });
+
+  const joinList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  document.getElementById('ventBuild').addEventListener('click', () => {
+    const v = id => document.getElementById(id).value.trim().replace(/[.!?]+$/, '');
+    const needs = [...picked].filter(n => n !== 'safety');
+    const fact = v('vFact') || 'that happened';
+    const ask = v('vAsk') || 'talk with me about this';
+    const needLine = needs.length ? `I need ${joinList(needs)}.` : 'Something I need isn\'t happening.';
+    let out = `I'm angry, and I want you to understand why. When ${fact}, it hit something important to me. ${needLine} I'm asking you to ${ask}. Will you?`;
+    if (document.getElementById('ventCrossed').checked) {
+      const act = v('vAction');
+      out += ` I've brought this up before, so I want to be clear: if it happens again, I'm going to ${act || 'take care of myself'}. That's not a punishment. It's what I need to do.`;
+    }
+    document.getElementById('ventResult').textContent = out;
+    document.getElementById('ventOut').hidden = false;
+  });
+  document.getElementById('ventCopy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(document.getElementById('ventResult').textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Select and copy'; }
+    setTimeout(() => e.target.textContent = 'Copy', 1600);
+  });
 </script>
 </body>
 </html>

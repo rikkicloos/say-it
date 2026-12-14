@@ -5,7 +5,7 @@ A small web app for people who get anxious bringing up hard things with a partne
 ## The five areas
 
 - **Check in**: am I ready to talk, and is now a good time?
-- **Vent!**: get the messy version out first. Nothing is sent anywhere.
+- **Vent!**: anger is a signal. Let it out, notice the judgments, find the need underneath, then say it clearly (based on Rosenberg's steps for expressing anger fully). Nothing is sent anywhere.
 - **Say it**: four questions that turn what happened into a clear, kind request.
 - **Help!**: what to say if they shut down, plus safety resources.
 - **Learn**: openers, repair lines, boundaries and asks.
