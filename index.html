@@ -138,7 +138,8 @@
         <strong>Help!</strong><span class="d">What to do if they go quiet.</span>
       </button>
     </div>
-    <div class="rule" style="margin-top: 24px">
+    <a href="#kind" class="link" style="display: block; margin-top: 8px; color: #64BE94; text-decoration: none">Being hard on yourself? Start here →</a>
+    <div class="rule" style="margin-top: 12px">
       <p class="eyebrow">Phrase of the day</p>
       <p class="hand" id="phraseOfDay">If it hurts one of us, it doesn't work.</p>
     </div>
@@ -199,6 +200,15 @@
     <div class="card stack" id="ventSafety" style="margin-top: 16px" hidden>
       <h2 style="margin: 0">Your safety comes first</h2>
       <p class="muted" style="margin: 0">Some of what you wrote sounds like you might be afraid, or that someone got physical. That's not a communication problem, and you don't have to find the right words to fix it. In the US, you can call or text the National Domestic Violence Hotline at <a href="tel:18007997233">1-800-799-7233</a> or text START to <a href="sms:88788">88788</a>. If you're in danger right now, call 911.</p>
+    </div>
+
+    <div class="card stack" id="ventCritic" style="margin-top: 16px" hidden>
+      <p style="margin: 0"><b>Some of that anger is pointed at you.</b> Words like <span id="ventCriticWords"></span> are your inner critic talking. You deserve the same kindness you'd give a friend.</p>
+      <a href="#kind" class="link" style="text-decoration: none; color: #64BE94; padding: 4px 0">Be kind to yourself first →</a>
+    </div>
+    <div class="card stack" id="ventCrisis" style="margin-top: 16px" hidden>
+      <h2 style="margin: 0">You matter</h2>
+      <p class="muted" style="margin: 0">It sounds like you might be thinking about hurting yourself. You don't have to handle this alone. In the US, call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline), any time. If you're in danger right now, call 911.</p>
     </div>
 
     <!-- Step 2 -->
@@ -359,6 +369,10 @@
         <svg class="i" viewBox="0 0 24 24" stroke="#E6336E" aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0"><path d="M7 15.5a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 16.9 5.5 4 4 0 0 1 17 15.5z"/><circle cx="6.5" cy="19" r="1.4"/><circle cx="3.8" cy="21.6" r=".8"/></svg>
         <span style="display: flex; flex-direction: column; gap: 4px"><strong>What are they thinking!?</strong><span class="d">Other ways to see what they might be going through.</span></span>
       </a>
+      <a href="#kind" class="tile" style="flex-direction: row; align-items: center; gap: 14px; margin: -8px 0 20px; border: 1px solid #333238">
+        <svg class="i" viewBox="0 0 24 24" stroke="#64BE94" aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span style="display: flex; flex-direction: column; gap: 4px"><strong>I'm being hard on myself</strong><span class="d">Talk to yourself the way you'd talk to a friend.</span></span>
+      </a>
       <h1>What's happening<br>right now?</h1>
       <div class="stack" id="doorways"></div>
       <div class="card stack" style="margin-top: 24px; border: 1px solid #333238">
@@ -477,6 +491,61 @@
     <p class="note" style="margin-top: 16px">Want help understanding your partner, and yourself? <a href="https://scheduler.zoom.us/rikki-cloos/intro" target="_blank" rel="noopener" style="color: #64BE94">Book a free intro call with Rikki.</a></p>
   </section>
 
+  <!-- BE KIND TO YOURSELF -->
+  <section data-view="kind" hidden>
+    <a href="#help" class="link" style="display: inline-block; text-decoration: none">← Help!</a>
+    <p class="eyebrow" style="margin-top: 8px">Self-compassion</p>
+    <h1>How are you talking<br>to yourself?</h1>
+
+    <div class="card stack">
+      <label for="criticText">What is the voice in your head saying right now?<small>Write it exactly, even if it's harsh.</small></label>
+      <textarea id="criticText" rows="3" placeholder="I'm too much. I always ruin things."></textarea>
+      <label for="friendText" style="margin-top: 6px">Now imagine a friend you love said that about themselves. What would you say to them?</label>
+      <textarea id="friendText" rows="3" placeholder="You're not too much. You're hurting, and you're trying."></textarea>
+      <button class="btn" id="friendGo" type="button" style="align-self: flex-end">Say it to me</button>
+      <div id="friendOut" hidden>
+        <p class="eyebrow" style="margin: 8px 0 6px">Read this to yourself, slowly</p>
+        <p class="hand" id="friendResult" style="font-size: 26px"></p>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin: 28px 0 10px">A self-compassion break</p>
+    <div class="card stack">
+      <p class="muted" style="margin: 0">Put a hand on your heart, or anywhere that feels comforting. Then say each line to yourself.</p>
+      <div>
+        <p class="hand" style="font-size: 25px; margin: 8px 0 4px">This is really hard right now.</p>
+        <p class="note" style="margin: 0">Notice the pain without pushing it away or making it bigger.</p>
+      </div>
+      <div>
+        <p class="hand" style="font-size: 25px; margin: 8px 0 4px">I'm not the only one who feels this way.</p>
+        <p class="note" style="margin: 0">Everyone struggles in love. This doesn't mean something is wrong with you.</p>
+      </div>
+      <div>
+        <p class="hand" style="font-size: 25px; margin: 8px 0 4px">May I be kind to myself in this moment.</p>
+        <p class="note" style="margin: 0">Or whatever words feel kind to you: "I've got you." "You're doing your best."</p>
+      </div>
+      <details class="why">
+        <summary>Why this works</summary>
+        <div class="body">
+          <p>Kristin Neff describes self-compassion as three things together: <b>mindfulness</b> (noticing the pain without ignoring it or drowning in it), <b>common humanity</b> (remembering everyone struggles, so you're not alone), and <b>self-kindness</b> (treating yourself with the warmth you'd give a friend). This short practice walks through all three.</p>
+          <span class="src">Neff, Self-Compassion (2011); Neff &amp; Germer, The Mindful Self-Compassion Workbook (2018)</span>
+          <p style="margin-top: 10px">Christopher Germer's insight is that trying to escape painful feelings tends to make them stick. Letting the feeling in, and meeting yourself kindly instead of with blame, is what helps it ease.</p>
+          <span class="src">Germer, The Mindful Path to Self-Compassion (2009)</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="card stack" style="margin-top: 16px">
+      <p style="margin: 0"><b>Kind isn't the same as soft.</b> Being gentle with yourself doesn't mean letting yourself off the hook. It's what gives you the steadiness to say the brave thing.</p>
+      <a href="#say" class="link" style="text-decoration: none; color: #64BE94; padding: 4px 0">Ready to say it →</a>
+    </div>
+
+    <p class="note" style="margin-top: 16px">Want help quieting that inner critic? <a href="https://scheduler.zoom.us/rikki-cloos/intro" target="_blank" rel="noopener" style="color: #64BE94">Book a free intro call with Rikki.</a></p>
+    <div class="card" style="margin-top: 16px">
+      <p class="muted" style="margin: 0; font-size: 14px"><b style="color: #EAE4E7">If the voice is telling you to hurt yourself,</b> please reach out now. In the US, call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline), any time.</p>
+    </div>
+  </section>
+
   <!-- LEARN -->
   <section data-view="learn" hidden>
     <p class="eyebrow">Learn</p>
@@ -505,7 +574,7 @@
     if (!views.some(v => v.dataset.view === name)) name = 'home';
     views.forEach(v => v.hidden = v.dataset.view !== name);
     document.querySelectorAll('nav button').forEach(b =>
-      b.dataset.go === (name === 'think' ? 'help' : name) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+      b.dataset.go === (['think', 'kind'].includes(name) ? 'help' : name) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
@@ -674,6 +743,16 @@
       no: "You always leave the dishes for me.", yes: "It seems like we see the dishes differently. Can we figure out something that works for both of us?", src: "Difficult Conversations, \"Begin from the Third Story\"" },
     { t: "\"And\" instead of \"but\"", by: S, body: "Hard talks shake our sense of being good, competent and lovable, and that threat is often why people shut down. \"And\" lets two things be true: you can be a good partner and have hurt me. I can love you and need something different.",
       no: "You're a good guy, but you hurt me.", yes: "You're a good partner, and this hurt me.", src: "Difficult Conversations, ch. 6" },
+    { t: "Talk to yourself like a friend", by: "Kristin Neff", body: "Self-kindness means treating yourself with the same warmth you'd offer a friend who was struggling, instead of harsh criticism. Neff points out that we'd never talk to a friend the way we often talk to ourselves.",
+      no: "I'm so needy. No wonder he pulls away.", yes: "I'm hurting, and I want to feel close. That's a very human thing to want.", src: "Neff, Self-Compassion, 2011" },
+    { t: "You're not the only one", by: "Kristin Neff", body: "When things go wrong in love, it's easy to feel like you're the only one who can't get it right. Remembering that everyone struggles (what Neff calls common humanity) eases the loneliness and the shame.",
+      no: "Everyone else has a normal relationship. What's wrong with me?", yes: "Lots of people find this hard. I'm not alone in it.", src: "Neff, Self-Compassion, 2011" },
+    { t: "Notice it. Don't drown in it.", by: "Kristin Neff", body: "Mindfulness here means naming what you feel without pushing it away or letting it take over. \"This really hurts right now\" is different from \"My whole life is falling apart.\"",
+      no: "Everything is ruined.", yes: "This is a really painful moment.", src: "Neff, Self-Compassion, 2011" },
+    { t: "Let the feeling in", by: "Christopher Germer", body: "Germer's insight is that fighting painful feelings tends to make them last longer. Letting them in, and meeting yourself kindly instead of with blame, is what helps them ease.",
+      src: "Germer, The Mindful Path to Self-Compassion, 2009" },
+    { t: "Kind isn't the same as soft", by: "Neff & Germer", body: "A common fear is that being kind to yourself will make you lazy or let you off the hook. Neff and Germer argue the opposite: self-compassion gives you the steadiness to face hard things, own your part, and try again.",
+      src: "Neff & Germer, The Mindful Self-Compassion Workbook, 2018" },
     { t: "Boundaries are about you", by: T, body: "Tawwab describes boundaries as the expectations and needs that help you feel safe and comfortable in a relationship. Boundaries that are too loose leave you overextended and resentful. Ones that are too rigid shut people out. Healthy ones sit in between.",
       src: "Set Boundaries, Find Peace" },
     { t: "Say it plainly, then stop", by: T, body: "Be clear and direct, and keep your voice calm. Skip the long explanation and the over-apologizing: the more you justify, the more there is to argue with.",
@@ -697,6 +776,9 @@
       <p>Rosenberg, Marshall B. <i>Nonviolent Communication: A Language of Life</i>. 3rd ed. PuddleDancer Press, 2015.</p>
       <p>Stone, Douglas, Bruce Patton, and Sheila Heen. <i>Difficult Conversations: How to Discuss What Matters Most</i>. 2nd ed. Penguin Books, 2010.</p>
       <p>Tawwab, Nedra Glover. <i>Set Boundaries, Find Peace: A Guide to Reclaiming Yourself</i>. TarcherPerigee, 2021.</p>
+      <p>Neff, Kristin. <i>Self-Compassion: The Proven Power of Being Kind to Yourself</i>. William Morrow, 2011.</p>
+      <p>Germer, Christopher K. <i>The Mindful Path to Self-Compassion: Freeing Yourself from Destructive Thoughts and Emotions</i>. Guilford Press, 2009.</p>
+      <p>Neff, Kristin, and Christopher Germer. <i>The Mindful Self-Compassion Workbook</i>. Guilford Press, 2018.</p>
       <p>Levine, Amir, and Rachel S. F. Heller. <i>Attached: The New Science of Adult Attachment and How It Can Help You Find—and Keep—Love</i>. TarcherPerigee, 2010.</p>
       <p>Mikulincer, Mario, and Phillip R. Shaver. <i>Attachment in Adulthood: Structure, Dynamics, and Change</i>. 2nd ed. Guilford Press, 2016.</p>
       <p>The Center for Nonviolent Communication: <a href="https://www.cnvc.org" target="_blank" rel="noopener">cnvc.org</a></p>
@@ -774,7 +856,7 @@
   document.getElementById('ventCrossed').addEventListener('change', e => document.getElementById('vActionWrap').hidden = !e.target.checked);
   document.getElementById('ventClear').addEventListener('click', () => {
     ventText.value = ''; picked.clear();
-    ['ventStep2', 'ventStep3', 'ventStep4', 'ventSafety', 'ventOut'].forEach(id => document.getElementById(id).hidden = true);
+    ['ventStep2', 'ventStep3', 'ventStep4', 'ventSafety', 'ventOut', 'ventCritic', 'ventCrisis'].forEach(id => document.getElementById(id).hidden = true);
   });
 
   const joinList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -857,6 +939,23 @@
     try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = 'Copied'; }
     catch { b.textContent = 'Select and copy'; }
     setTimeout(() => b.textContent = 'Copy', 1600);
+  });
+
+  // ---- Self-compassion
+  document.getElementById('friendGo').addEventListener('click', () => {
+    const f = document.getElementById('friendText').value.trim();
+    if (!f) { document.getElementById('friendText').focus(); return; }
+    document.getElementById('friendResult').textContent = f;
+    document.getElementById('friendOut').hidden = false;
+  });
+  const CRITIC = ['too much', 'too needy', "i'm needy", 'so needy', 'my fault', "i'm so stupid", "i'm stupid", "i'm crazy", "i'm dramatic", 'too sensitive', 'i ruin', 'i always mess', "i'm the problem", 'not enough', 'hate myself', "i'm pathetic", "i'm an idiot", 'what is wrong with me', "what's wrong with me", "i'm unlovable", 'nobody could love', 'i deserve this'];
+  const CRISIS = ['kill myself', 'want to die', 'end my life', 'hurt myself', 'better off without me', 'better off dead', 'suicide', "don't want to be here", 'end it all'];
+  document.getElementById('ventGo').addEventListener('click', () => {
+    const t = lc();
+    const crit = [...new Set(CRITIC.filter(w => t.includes(w)))];
+    document.getElementById('ventCriticWords').textContent = crit.map(w => `"${w}"`).join(', ');
+    document.getElementById('ventCritic').hidden = !crit.length;
+    document.getElementById('ventCrisis').hidden = !CRISIS.some(w => t.includes(w));
   });
 </script>
 </body>
