@@ -66,6 +66,26 @@
   .chip[aria-pressed=true] { border-color: var(--fog); color: var(--fog); }
   [hidden] { display: none !important; }
 
+  /* Teaching: "Why?" panels, lessons, sources */
+  details.why { margin-top: 10px; }
+  details.why summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tranquility); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+  details.why summary::-webkit-details-marker { display: none; }
+  details.why summary::before { content: "+"; font-size: 16px; line-height: 1; }
+  details.why[open] summary::before { content: "–"; }
+  details.why .body { font-size: 14px; line-height: 1.5; color: var(--fog); padding-top: 4px; }
+  details.why .body p { margin: 0 0 8px; }
+  .src { display: block; font-size: 12px; color: var(--muted); font-style: italic; margin-top: 6px; }
+  .lesson { background: var(--surface); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+  .lesson h2 { font-size: 17px; margin-bottom: 4px; }
+  .lesson .by { font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .lesson p { margin: 0 0 10px; font-size: 15px; }
+  .ex { display: grid; gap: 6px; margin-top: 4px; font-size: 14px; }
+  .ex div { padding: 10px 12px; border-radius: 12px; background: var(--midnight); line-height: 1.4; }
+  .ex b { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 2px; }
+  .ex .no b { color: var(--muted); }
+  .ex .yes b { color: var(--tranquility); }
+  .sources p { font-size: 14px; margin: 0 0 14px; padding-left: 16px; text-indent: -16px; }
+
   nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bar); border-top: 1px solid #2E2D33; padding-bottom: env(safe-area-inset-bottom); }
   nav .inner { max-width: 480px; margin: 0 auto; height: 72px; padding: 0 8px; display: flex; align-items: flex-start; }
   nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 0; background: none; border: none; color: var(--muted); font-size: 10.5px; line-height: 1.2; cursor: pointer; min-height: 56px; }
@@ -122,6 +142,19 @@
       <label class="check" style="border-bottom: none"><input type="checkbox" class="ck"> <span>I'm talking to be understood, not to win.</span></label>
     </div>
     <p id="checkMsg" class="muted" style="margin-top: 16px">Check what's true. There's no wrong answer.</p>
+    <details class="why card">
+      <summary>Why check in first?</summary>
+      <div class="body">
+        <p><b>Calm body.</b> Hard conversations are mostly about feelings, not facts. Feelings you haven't sorted out tend to leak into the talk as blame or sarcasm, even when you're trying to stick to the issue.</p>
+        <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 5</span>
+        <p style="margin-top: 10px"><b>Know your ask.</b> Before raising something, it helps to know your purpose. What do you actually hope will change? Without that, the talk can turn into a list of complaints.</p>
+        <span class="src">Stone, Patton &amp; Heen, Difficult Conversations; Rosenberg, Nonviolent Communication, ch. 6</span>
+        <p style="margin-top: 10px"><b>"Not now" isn't "never."</b> A real request leaves room for no. If a "no" would make you punish or blame them, it's a demand, and people tend to resist demands even when they agree with you.</p>
+        <span class="src">Rosenberg, Nonviolent Communication, ch. 6</span>
+        <p style="margin-top: 10px"><b>Understood, not winning.</b> When you set out to prove who's right, both people defend. When you set out to understand each other's side, there's room to actually solve the problem together.</p>
+        <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 1–2</span>
+      </div>
+    </details>
   </section>
 
   <!-- VENT -->
@@ -147,18 +180,46 @@
       <div class="card">
         <label for="q1">What happened?<small>Just the facts, like a camera would see it.</small></label>
         <input type="text" id="q1" placeholder="when you looked at your phone while I was talking">
+        <details class="why">
+          <summary>Why?</summary>
+          <div class="body">
+            <p>Mixing what happened with your judgment of it ("you never listen") makes people hear criticism, and they defend instead of listening. A plain fact is hard to argue with.</p>
+            <span class="src">Rosenberg, Nonviolent Communication, ch. 3: Observing Without Evaluating</span>
+          </div>
+        </details>
       </div>
       <div class="card">
         <label for="q2">How did you feel?<small>One or two words.</small></label>
         <input type="text" id="q2" placeholder="lonely">
+        <details class="why">
+          <summary>Why?</summary>
+          <div class="body">
+            <p>"I feel like you don't care" is really a thought about them. Words like ignored, abandoned or disrespected describe what you think they did. Real feelings, like lonely, scared, sad or frustrated, describe you, so there's nothing for them to argue with.</p>
+            <span class="src">Rosenberg, Nonviolent Communication, ch. 4: Identifying and Expressing Feelings</span>
+          </div>
+        </details>
       </div>
       <div class="card">
         <label for="q3">What do you need?<small>The thing underneath the feeling.</small></label>
         <input type="text" id="q3" placeholder="to feel like I matter to you">
+        <details class="why">
+          <summary>Why?</summary>
+          <div class="body">
+            <p>Their action sparked your feeling, but the feeling comes from a need of yours: connection, respect, rest, trust, teamwork. Naming the need, instead of "you made me feel," makes it much easier for them to respond with care.</p>
+            <span class="src">Rosenberg, Nonviolent Communication, ch. 5: Taking Responsibility for Our Feelings</span>
+          </div>
+        </details>
       </div>
       <div class="card">
         <label for="q4">What are you asking for?<small>Something specific they can say yes to.</small></label>
         <input type="text" id="q4" placeholder="put your phone down when we talk at dinner">
+        <details class="why">
+          <summary>Why?</summary>
+          <div class="body">
+            <p>Ask for what you want, not what you don't ("leave the phone in the kitchen at dinner," not "stop ignoring me"). Make it concrete and doable. And be willing to hear no. That's what keeps it a request instead of a demand.</p>
+            <span class="src">Rosenberg, Nonviolent Communication, ch. 6: Requesting That Which Would Enrich Life</span>
+          </div>
+        </details>
       </div>
       <button class="btn" type="submit" style="align-self: flex-end">Say it</button>
     </form>
@@ -170,6 +231,17 @@
         <button class="chip" data-tone="text" aria-pressed="false">As a text</button>
       </div>
       <p class="result hand" id="sayResult" style="font-size: 26px"></p>
+      <details class="why">
+        <summary>Why this works</summary>
+        <div class="body">
+          <p><b>The opener puts you on the same side.</b> Starting the way a fair friend would describe things, instead of with your side of the story, means neither of you has to defend before you've even begun.</p>
+          <span class="src">Stone, Patton &amp; Heen, Difficult Conversations: "Begin from the Third Story"</span>
+          <p style="margin-top: 10px"><b>Fact, feeling, need, request.</b> This is the four-part order of Nonviolent Communication. Each part leaves out blame, so there's less to fight about and more to say yes to.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 3–6</span>
+          <p style="margin-top: 10px"><b>It ends with a question.</b> "Would you be willing…?" leaves room for no, so it lands as an invitation, not an ultimatum.</p>
+          <span class="src">Rosenberg, Nonviolent Communication, ch. 6</span>
+        </div>
+      </details>
       <div class="row">
         <button class="link" data-go="help">What if it doesn't land?</button>
         <button class="btn" id="copyBtn" type="button">Copy</button>
@@ -184,10 +256,34 @@
     <div class="card stack">
       <h2>First, breathe.</h2>
       <p class="muted" style="margin: 0">Going quiet often means they feel flooded or ashamed, not that they don't care. You can't control their reply. You can choose what you do while you wait.</p>
+      <details class="why">
+        <summary>Why do people shut down?</summary>
+        <div class="body">
+          <p>Under every hard conversation is a quiet one each person has with themselves: <i>What does this say about me?</i> Am I a good partner? Am I competent? Am I lovable? When your request sounds like "no" to those questions, shutting down can be a way to protect against shame.</p>
+          <p>What helps is "and": <i>You're a good partner, and this hurt me.</i> Both can be true at the same time.</p>
+          <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 6: Ground Your Identity</span>
+          <p style="margin-top: 10px">It also helps to separate what they did from what they meant. You know how it affected you, but you can only guess why they did it, and we usually guess the worst. Try: <i>"I don't think you meant it that way, and it still hurt."</i></p>
+          <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 3: Disentangle Intent from Impact</span>
+        </div>
+      </details>
     </div>
     <div class="rule" style="margin-top: 20px">
       <p class="eyebrow">Things you can say</p>
       <div id="helpList"></div>
+    </div>
+    <div class="card stack" style="margin-top: 20px">
+      <h2 style="margin: 0">If it keeps getting worse</h2>
+      <p class="muted" style="margin: 0">Sometimes the kindest thing is a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
+      <p class="hand" style="font-size: 23px">If we're yelling, I'm going to step outside and come back in twenty minutes.</p>
+      <details class="why">
+        <summary>Why this works</summary>
+        <div class="body">
+          <p><b>Say it plainly, then stop.</b> Stay calm and direct. Long explanations give the other person more to argue with.</p>
+          <p><b>The action is the boundary.</b> Saying it is step one. Following through, every time, is what makes it real.</p>
+          <p><b>Guilt isn't a stop sign.</b> Feeling guilty when you set a boundary is common and often comes from old habits. It doesn't mean you did something wrong. Skipping the boundary tends to turn into resentment later.</p>
+          <span class="src">Tawwab, Set Boundaries, Find Peace</span>
+        </div>
+      </details>
     </div>
     <div class="card" style="margin-top: 20px">
       <h2>If you feel unsafe</h2>
@@ -198,8 +294,8 @@
   <!-- LEARN -->
   <section data-view="learn" hidden>
     <p class="eyebrow">Learn</p>
-    <h1>Words for hard moments.</h1>
-    <div class="chips" role="group" aria-label="Category" id="learnChips"></div>
+    <h1>Why it works,<br>and what to say.</h1>
+    <div class="chips" role="group" aria-label="Category" id="learnChips" style="margin-bottom: 16px"></div>
     <div id="learnList"></div>
   </section>
 
@@ -308,11 +404,63 @@
       "What would a yes look like for you?"
     ]
   };
-  let cat = 'Openers';
+  // Lessons: Say it's own summaries of the ideas, with where each comes from
+  const R = 'Marshall Rosenberg', S = 'Stone, Patton & Heen', T = 'Nedra Glover Tawwab';
+  const lessons = [
+    { t: "Say what a camera would see", by: R, body: "The first step of Nonviolent Communication is separating what happened from your judgment of it. When the two get mixed, people hear criticism and start defending themselves instead of listening.",
+      no: "You never listen to me.", yes: "Twice tonight I started talking and you picked up your phone.", src: "Nonviolent Communication, ch. 3" },
+    { t: "\"I feel like…\" is usually a thought", by: R, body: "When \"I feel\" is followed by that, like or you, what comes next is usually a thought, not a feeling. Words like ignored, abandoned or manipulated describe what you think the other person did. Naming your actual feeling is more honest and much harder to argue with.",
+      no: "I feel like you don't care about me.", yes: "I feel lonely and hurt.", src: "Nonviolent Communication, ch. 4" },
+    { t: "Feelings point to needs", by: R, body: "What someone does can spark your feelings, but the feeling comes from a need of yours: connection, respect, rest, trust. Needs are universal and don't name a specific person or action. When you link a feeling to a need, it's easier for the other person to respond with care instead of guilt.",
+      no: "You make me so angry.", yes: "I'm frustrated because I need to feel like we're a team.", src: "Nonviolent Communication, ch. 5" },
+    { t: "Ask in a way they can say no to", by: R, body: "Ask for what you do want, in clear, concrete action language, not for what you don't want. And check yourself: if a \"no\" would make you blame or punish them, it's a demand. People tend to resist demands, even ones they'd happily agree to as requests.",
+      no: "Stop being on your phone all the time.", yes: "Would you be willing to leave your phone in the kitchen during dinner this week?", src: "Nonviolent Communication, ch. 6" },
+    { t: "Every hard talk is really three", by: S, body: "Under the surface there's the \"what happened?\" conversation (who's right, who meant what, who's to blame), the feelings conversation (which leaks in even when no one names it), and the identity conversation (what this says about me). Knowing which one you're in makes it less overwhelming.",
+      src: "Difficult Conversations, ch. 1" },
+    { t: "Intent isn't the same as impact", by: S, body: "You know how something affected you, but you can only guess what they meant, and people usually guess the worst. The flip side matters too: good intentions don't erase hurt. You can hold both.",
+      no: "You did that on purpose to hurt me.", yes: "I don't think you meant it that way, and it still hurt.", src: "Difficult Conversations, ch. 3" },
+    { t: "Contribution, not blame", by: S, body: "Blame looks backward and asks whose fault it is, which makes people defend. Contribution asks how you each helped create the situation, so you can change it together. Naming your part isn't taking all the blame.",
+      no: "This is all your fault.", yes: "I think I let this build up instead of saying something sooner. Can we both look at how we got here?", src: "Difficult Conversations, ch. 4" },
+    { t: "Start from the third story", by: S, body: "Instead of opening with your side, describe the difference the way a fair friend would: two people who see something differently. Then neither of you has to defend before you've even started.",
+      no: "You always leave the dishes for me.", yes: "It seems like we see the dishes differently. Can we figure out something that works for both of us?", src: "Difficult Conversations, \"Begin from the Third Story\"" },
+    { t: "\"And\" instead of \"but\"", by: S, body: "Hard talks shake our sense of being good, competent and lovable, and that threat is often why people shut down. \"And\" lets two things be true: you can be a good partner and have hurt me. I can love you and need something different.",
+      no: "You're a good guy, but you hurt me.", yes: "You're a good partner, and this hurt me.", src: "Difficult Conversations, ch. 6" },
+    { t: "Boundaries are about you", by: T, body: "Tawwab describes boundaries as the expectations and needs that help you feel safe and comfortable in a relationship. Boundaries that are too loose leave you overextended and resentful. Ones that are too rigid shut people out. Healthy ones sit in between.",
+      src: "Set Boundaries, Find Peace" },
+    { t: "Say it plainly, then stop", by: T, body: "Be clear and direct, and keep your voice calm. Skip the long explanation and the over-apologizing: the more you justify, the more there is to argue with.",
+      no: "I'm so sorry, it's just that I've been so tired lately and work is crazy and…", yes: "I'm not available to talk after ten. Let's pick it up tomorrow.", src: "Set Boundaries, Find Peace" },
+    { t: "The action is the boundary", by: T, body: "Saying a boundary is the first step. What you do when it's crossed is what makes it real. Keep it about your own behavior, and follow through.",
+      yes: "If we're yelling, I'm going to step outside and come back in twenty minutes.", src: "Set Boundaries, Find Peace" },
+    { t: "Guilt isn't a stop sign", by: T, body: "Feeling guilty after setting a boundary is common, and it often comes from how you were raised. It doesn't mean you did something wrong. Learning to live with the guilt beats the slow build-up of resentment from going along with things you don't want.",
+      src: "Set Boundaries, Find Peace" },
+    { t: "Passive, aggressive, assertive", by: T, body: "Passive means your needs go unsaid. Aggressive means they get said at the other person's expense. Passive-aggressive means they come out sideways. Assertive means saying what you need clearly while respecting the other person. Tawwab sees a lack of assertiveness and boundaries at the root of many relationship problems.",
+      src: "Set Boundaries, Find Peace" }
+  ];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const lessonHTML = l => `<article class="lesson">
+      <p class="by">${esc(l.by)}</p>
+      <h2>${esc(l.t)}</h2>
+      <p>${esc(l.body)}</p>
+      ${l.no || l.yes ? `<div class="ex">${l.no ? `<div class="no"><b>Instead of</b>${esc(l.no)}</div>` : ''}${l.yes ? `<div class="yes"><b>Try</b>${esc(l.yes)}</div>` : ''}</div>` : ''}
+      <span class="src">${esc(l.src)}</span>
+    </article>`;
+  const sourcesHTML = `<div class="sources" style="margin-top: 8px">
+      <p>Rosenberg, Marshall B. <i>Nonviolent Communication: A Language of Life</i>. 3rd ed. PuddleDancer Press, 2015.</p>
+      <p>Stone, Douglas, Bruce Patton, and Sheila Heen. <i>Difficult Conversations: How to Discuss What Matters Most</i>. 2nd ed. Penguin Books, 2010.</p>
+      <p>Tawwab, Nedra Glover. <i>Set Boundaries, Find Peace: A Guide to Reclaiming Yourself</i>. TarcherPerigee, 2021.</p>
+      <p>The Center for Nonviolent Communication: <a href="https://www.cnvc.org" target="_blank" rel="noopener">cnvc.org</a></p>
+      <p class="muted" style="text-indent: 0; padding: 0">Say it explains these ideas in its own words. For the full picture, read the books.</p>
+    </div>`;
+
+  const cats = ['The ideas', ...Object.keys(phrases), 'Sources'];
+  let cat = 'The ideas';
   function renderLearn() {
-    document.getElementById('learnChips').innerHTML = Object.keys(phrases).map(k =>
+    document.getElementById('learnChips').innerHTML = cats.map(k =>
       `<button class="chip" aria-pressed="${k === cat}" data-cat="${k}">${k}</button>`).join('');
-    document.getElementById('learnList').innerHTML = phrases[cat].map(p =>
+    const list = document.getElementById('learnList');
+    if (cat === 'The ideas') list.innerHTML = lessons.map(lessonHTML).join('');
+    else if (cat === 'Sources') list.innerHTML = sourcesHTML;
+    else list.innerHTML = phrases[cat].map(p =>
       `<div class="phrase"><p class="hand" style="font-size: 23px">${p}</p></div>`).join('');
   }
   document.getElementById('learnChips').addEventListener('click', e => {

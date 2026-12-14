@@ -10,6 +10,12 @@ A small web app for people who get anxious bringing up hard things with a partne
 - **Help!**: what to say if they shut down, plus safety resources.
 - **Learn**: openers, repair lines, boundaries and asks.
 
+Each step explains *why* it works, grounded in:
+
+- Marshall B. Rosenberg, *Nonviolent Communication: A Language of Life* (3rd ed., 2015)
+- Douglas Stone, Bruce Patton & Sheila Heen, *Difficult Conversations* (2nd ed., 2010)
+- Nedra Glover Tawwab, *Set Boundaries, Find Peace* (2021)
+
 Everything runs in the browser. Nothing you type leaves your device.
 
 Say it is a communication tool, not therapy or counseling.
