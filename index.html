@@ -69,6 +69,13 @@
   .breath { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(100,190,148,0.35), rgba(100,190,148,0.08)); border: 2px solid var(--tranquility); animation: breathe 10s ease-in-out infinite; }
   @keyframes breathe { 0% { transform: scale(0.6); } 40% { transform: scale(1); } 100% { transform: scale(0.6); } }
   @media (prefers-reduced-motion: reduce) { .breath { animation: none; } }
+  details.sit { background: var(--surface); border-radius: 18px; margin-bottom: 10px; }
+  details.sit summary { list-style: none; cursor: pointer; padding: 16px 18px; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; gap: 12px; }
+  details.sit summary::-webkit-details-marker { display: none; }
+  details.sit summary::after { content: "+"; color: var(--tranquility); font-size: 20px; line-height: 1; }
+  details.sit[open] summary::after { content: "–"; }
+  details.sit .in { padding: 0 18px 18px; }
+  .thought { font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; line-height: 1.2; margin: 0 0 8px; padding-left: 14px; border-left: 2px solid var(--line); }
   /* Teaching: "Why?" panels, lessons, sources */
   details.why { margin-top: 10px; }
   details.why summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tranquility); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
@@ -348,6 +355,10 @@
     <!-- Doorways -->
     <div id="helpMenu">
       <p class="eyebrow">Help!</p>
+      <a href="#think" class="tile" style="flex-direction: row; align-items: center; gap: 14px; margin-bottom: 20px; border: 1px solid #333238">
+        <svg class="i" viewBox="0 0 24 24" stroke="#E6336E" aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0"><path d="M7 15.5a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 16.9 5.5 4 4 0 0 1 17 15.5z"/><circle cx="6.5" cy="19" r="1.4"/><circle cx="3.8" cy="21.6" r=".8"/></svg>
+        <span style="display: flex; flex-direction: column; gap: 4px"><strong>What are they thinking!?</strong><span class="d">Other ways to see what they might be going through.</span></span>
+      </a>
       <h1>What's happening<br>right now?</h1>
       <div class="stack" id="doorways"></div>
 
@@ -433,6 +444,31 @@
     </div>
   </section>
 
+  <!-- WHAT ARE THEY THINKING -->
+  <section data-view="think" hidden>
+    <a href="#help" class="link" style="display: inline-block; text-decoration: none">← Help!</a>
+    <p class="eyebrow" style="margin-top: 8px">What are they thinking!?</p>
+    <h1>Another way<br>to see it.</h1>
+    <div class="card stack">
+      <p style="margin: 0">No one can know what's in someone else's head. These are <b>possibilities</b>, drawn from a common pattern called <b>avoidant attachment</b>: people who learned to protect a tender heart by keeping a little distance.</p>
+      <p class="muted" style="margin: 0">Use them to stay curious, not to diagnose. Understanding them doesn't mean you stop needing what you need.</p>
+      <details class="why">
+        <summary>Where does this come from?</summary>
+        <div class="body">
+          <p>Attachment researchers describe avoidance as discomfort with closeness, dependence and vulnerability. People high in it tend to rely on themselves, keep their feelings to themselves, and pull back during conflict.</p>
+          <span class="src">Mikulincer &amp; Shaver, Attachment in Adulthood (2016)</span>
+          <p style="margin-top: 10px">Levine and Heller describe how people with an avoidant style can experience intimacy as a loss of independence, so they may pull away just as things are getting closer. That's usually not because they don't care.</p>
+          <span class="src">Levine &amp; Heller, Attached (2010)</span>
+        </div>
+      </details>
+    </div>
+    <p class="eyebrow" style="margin: 24px 0 10px">When they…</p>
+    <div id="thinkList"></div>
+    <div class="card" style="margin-top: 20px">
+      <p class="muted" style="margin: 0; font-size: 14px"><b style="color: #EAE4E7">This explains. It doesn't excuse.</b> If their distance comes with put-downs, threats or fear, that isn't an attachment style. Go to <a href="#help">Help!</a> for safety resources.</p>
+    </div>
+  </section>
+
   <!-- LEARN -->
   <section data-view="learn" hidden>
     <p class="eyebrow">Learn</p>
@@ -461,7 +497,7 @@
     if (!views.some(v => v.dataset.view === name)) name = 'home';
     views.forEach(v => v.hidden = v.dataset.view !== name);
     document.querySelectorAll('nav button').forEach(b =>
-      b.dataset.go === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+      b.dataset.go === (name === 'think' ? 'help' : name) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
@@ -653,6 +689,8 @@
       <p>Rosenberg, Marshall B. <i>Nonviolent Communication: A Language of Life</i>. 3rd ed. PuddleDancer Press, 2015.</p>
       <p>Stone, Douglas, Bruce Patton, and Sheila Heen. <i>Difficult Conversations: How to Discuss What Matters Most</i>. 2nd ed. Penguin Books, 2010.</p>
       <p>Tawwab, Nedra Glover. <i>Set Boundaries, Find Peace: A Guide to Reclaiming Yourself</i>. TarcherPerigee, 2021.</p>
+      <p>Levine, Amir, and Rachel S. F. Heller. <i>Attached: The New Science of Adult Attachment and How It Can Help You Find—and Keep—Love</i>. TarcherPerigee, 2010.</p>
+      <p>Mikulincer, Mario, and Phillip R. Shaver. <i>Attachment in Adulthood: Structure, Dynamics, and Change</i>. 2nd ed. Guilford Press, 2016.</p>
       <p>The Center for Nonviolent Communication: <a href="https://www.cnvc.org" target="_blank" rel="noopener">cnvc.org</a></p>
       <p class="muted" style="text-indent: 0; padding: 0">Say it explains these ideas in its own words. For the full picture, read the books.</p>
     </div>`;
@@ -763,6 +801,55 @@
     document.getElementById('wordWarn').hidden = n <= WORD_LIMIT;
   }
   homeDraft.addEventListener('input', countWords);
+
+  // ---- What are they thinking!? : possibilities rooted in avoidant attachment
+  const SITS = [
+    { t: 'pull away after we got close',
+      th: ["That was really good. Too good. What if I can't keep it up?", "I need some room to feel like myself again.", "If I let myself need you, I could get hurt like last time."],
+      go: "For some people, closeness itself sets off an alarm. Pulling back after a great stretch is often a sign that it mattered, not that it didn't.",
+      help: "Don't chase the distance. Keep your warmth steady and your own life full. Later, name it lightly:",
+      say: "I noticed we got really close and then you went quiet. I'm curious what that's like for you." },
+    { t: 'shut down when I bring up feelings',
+      th: ["I'm letting you down again.", "I don't know what to say, so saying nothing feels safer.", "If I open this door, I won't be able to close it."],
+      go: "Many guarded people learned early that showing feelings wasn't safe or welcome, so they keep a lid on them. Pressure to open up can feel like being cornered.",
+      help: "Make it smaller: one feeling, one need, one ask. Then give them a little time, with a clear when:",
+      say: "I don't need an answer this second. Can you think about it and tell me what comes up tonight?" },
+    { t: "won't talk about the future",
+      th: ["If I promise and then mess it up, I'm the bad guy.", "Commitment sounds like losing myself.", "I went all in last time and got burned."],
+      go: "For people with an avoidant style, intimacy can feel like a loss of independence. Big \"where is this going\" talks can feel like a door closing, even when they care.",
+      help: "Ask about a smaller next step instead of forever. And be honest with yourself about what you need, and by when.",
+      say: "I'm not asking for forever today. What would you want for us this summer?" },
+    { t: 'need space or disappear',
+      th: ["I'm flooded. I need to get my head back on straight.", "If I stay, I'll say something I regret.", "I need to know I'm still free."],
+      go: "Space is how many guarded people calm their nervous system. Leaving often means \"I'm overwhelmed,\" not \"I'm done.\"",
+      help: "Make the space safe for both of you by asking for a return time. Then let go until then.",
+      say: "Take the space you need. Can you text me by tonight so I know when we'll talk?" },
+    { t: 'seem cold or hold back affection',
+      th: ["You know I care. Why do I have to say it?", "Saying it out loud makes me feel exposed.", "I show love by doing, not saying."],
+      go: "Guarded people often hide or downplay their feelings so they don't seem dependent or vulnerable. On the outside, that can look cold.",
+      help: "Notice the ways they do show care. Then ask for one specific thing:",
+      say: "It means a lot to me when you say it out loud. Would you tell me once in a while?" }
+  ];
+  document.getElementById('thinkList').innerHTML = SITS.map((x, i) => `
+    <details class="sit">
+      <summary>…${doorEsc(x.t)}</summary>
+      <div class="in">
+        <p class="eyebrow" style="margin: 0 0 10px">Maybe they're thinking</p>
+        ${x.th.map(t => `<p class="thought">${doorEsc(t)}</p>`).join('')}
+        <p style="margin: 16px 0 0"><b>What may be going on.</b> ${doorEsc(x.go)}</p>
+        <p style="margin: 12px 0 8px"><b>What might help.</b> ${doorEsc(x.help)}</p>
+        <div class="card stack" style="background: #1E1D22; padding: 16px">
+          <p class="hand" style="font-size: 23px" id="sitSay${i}">${doorEsc(x.say)}</p>
+          <button class="btn" type="button" data-copy="sitSay${i}" style="align-self: flex-end">Copy</button>
+        </div>
+      </div>
+    </details>`).join('');
+  document.getElementById('thinkList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  });
 </script>
 </body>
 </html>

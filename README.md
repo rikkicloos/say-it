@@ -15,6 +15,7 @@ Each step explains *why* it works, grounded in:
 - Marshall B. Rosenberg, *Nonviolent Communication: A Language of Life* (3rd ed., 2015)
 - Douglas Stone, Bruce Patton & Sheila Heen, *Difficult Conversations* (2nd ed., 2010)
 - Nedra Glover Tawwab, *Set Boundaries, Find Peace* (2021)
+- Amir Levine & Rachel Heller, *Attached* (2010), and Mario Mikulincer & Phillip Shaver, *Attachment in Adulthood* (2nd ed., 2016), for **What are they thinking!?**
 
 Everything runs in the browser. Nothing you type leaves your device.
 
