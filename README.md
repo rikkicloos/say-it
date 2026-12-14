@@ -7,7 +7,7 @@ A small web app for people who get anxious bringing up hard things with a partne
 - **Check in**: am I ready to talk, and is now a good time?
 - **Vent!**: anger is a signal. Let it out, notice the judgments, find the need underneath, then say it clearly (based on Rosenberg's steps for expressing anger fully). Nothing is sent anywhere.
 - **Say it**: four questions that turn what happened into a clear, kind request.
-- **Help!**: what to say if they shut down, plus safety resources.
+- **Help!**: four doorways (shut down mid-talk, gone quiet, won't talk about it, disappeared). Each walks through: breathe, it's okay to want to talk, you can't force it, then what to do or say next. Plus a boundary script and safety resources.
 - **Learn**: openers, repair lines, boundaries and asks.
 
 Each step explains *why* it works, grounded in:

@@ -66,6 +66,9 @@
   .chip[aria-pressed=true] { border-color: var(--fog); color: var(--fog); }
   [hidden] { display: none !important; }
 
+  .breath { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(100,190,148,0.35), rgba(100,190,148,0.08)); border: 2px solid var(--tranquility); animation: breathe 10s ease-in-out infinite; }
+  @keyframes breathe { 0% { transform: scale(0.6); } 40% { transform: scale(1); } 100% { transform: scale(0.6); } }
+  @media (prefers-reduced-motion: reduce) { .breath { animation: none; } }
   /* Teaching: "Why?" panels, lessons, sources */
   details.why { margin-top: 10px; }
   details.why summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tranquility); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
@@ -337,43 +340,92 @@
 
   <!-- HELP -->
   <section data-view="help" hidden>
-    <p class="eyebrow">Help!</p>
-    <h1>They shut down.<br>Now what?</h1>
-    <div class="card stack">
-      <h2>First, breathe.</h2>
-      <p class="muted" style="margin: 0">Going quiet often means they feel flooded or ashamed, not that they don't care. You can't control their reply. You can choose what you do while you wait.</p>
-      <details class="why">
-        <summary>Why do people shut down?</summary>
-        <div class="body">
-          <p>Under every hard conversation is a quiet one each person has with themselves: <i>What does this say about me?</i> Am I a good partner? Am I competent? Am I lovable? When your request sounds like "no" to those questions, shutting down can be a way to protect against shame.</p>
-          <p>What helps is "and": <i>You're a good partner, and this hurt me.</i> Both can be true at the same time.</p>
-          <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 6: Ground Your Identity</span>
-          <p style="margin-top: 10px">It also helps to separate what they did from what they meant. You know how it affected you, but you can only guess why they did it, and we usually guess the worst. Try: <i>"I don't think you meant it that way, and it still hurt."</i></p>
-          <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 3: Disentangle Intent from Impact</span>
+
+    <!-- Doorways -->
+    <div id="helpMenu">
+      <p class="eyebrow">Help!</p>
+      <h1>What's happening<br>right now?</h1>
+      <div class="stack" id="doorways"></div>
+
+      <div class="card stack" style="margin-top: 24px">
+        <h2 style="margin: 0">If it keeps getting worse</h2>
+        <p class="muted" style="margin: 0">Sometimes the kindest thing is a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
+        <p class="hand" style="font-size: 23px">If we're yelling, I'm going to step outside and come back in twenty minutes.</p>
+        <details class="why">
+          <summary>Why this works</summary>
+          <div class="body">
+            <p><b>Say it plainly, then stop.</b> Stay calm and direct. Long explanations give the other person more to argue with.</p>
+            <p><b>The action is the boundary.</b> Saying it is step one. Following through, every time, is what makes it real.</p>
+            <p><b>Guilt isn't a stop sign.</b> Feeling guilty when you set a boundary is common and often comes from old habits. It doesn't mean you did something wrong.</p>
+            <span class="src">Tawwab, Set Boundaries, Find Peace</span>
+          </div>
+        </details>
+      </div>
+      <div class="card" style="margin-top: 16px">
+        <h2>If you feel unsafe</h2>
+        <p class="muted" style="margin: 0">This app is for everyday hard conversations. If you're afraid of your partner, you deserve real support. In the US, call or text the National Domestic Violence Hotline at <a href="tel:18007997233">1-800-799-7233</a>, or text START to <a href="sms:88788">88788</a>. In an emergency, call 911.</p>
+      </div>
+    </div>
+
+    <!-- The four beats -->
+    <div id="helpFlow" hidden>
+      <div class="row" style="margin-bottom: 20px">
+        <button class="link" id="helpBack" type="button" style="padding: 12px 0">← Back</button>
+        <div id="helpDots" aria-hidden="true" style="display: flex; gap: 6px"></div>
+      </div>
+      <p class="eyebrow" id="helpEyebrow"></p>
+
+      <!-- Beat 1: breathe -->
+      <div class="beat" data-beat="0">
+        <h1>First, just breathe.</h1>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px 0 28px">
+          <div class="breath" aria-hidden="true"></div>
+          <p id="breathWord" style="margin: 0; font-size: 18px; font-weight: 500" aria-live="polite">Breathe in…</p>
         </div>
-      </details>
-    </div>
-    <div class="rule" style="margin-top: 20px">
-      <p class="eyebrow">Things you can say</p>
-      <div id="helpList"></div>
-    </div>
-    <div class="card stack" style="margin-top: 20px">
-      <h2 style="margin: 0">If it keeps getting worse</h2>
-      <p class="muted" style="margin: 0">Sometimes the kindest thing is a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
-      <p class="hand" style="font-size: 23px">If we're yelling, I'm going to step outside and come back in twenty minutes.</p>
-      <details class="why">
-        <summary>Why this works</summary>
-        <div class="body">
-          <p><b>Say it plainly, then stop.</b> Stay calm and direct. Long explanations give the other person more to argue with.</p>
-          <p><b>The action is the boundary.</b> Saying it is step one. Following through, every time, is what makes it real.</p>
-          <p><b>Guilt isn't a stop sign.</b> Feeling guilty when you set a boundary is common and often comes from old habits. It doesn't mean you did something wrong. Skipping the boundary tends to turn into resentment later.</p>
-          <span class="src">Tawwab, Set Boundaries, Find Peace</span>
+        <p class="muted" style="text-align: center; margin: 0 0 24px">In for four. Out for six. Stay as long as you need.</p>
+      </div>
+
+      <!-- Beat 2: it's okay to want to talk -->
+      <div class="beat" data-beat="1" hidden>
+        <h1>It's okay to want to talk.</h1>
+        <p style="font-size: 17px">Wanting to talk things through isn't needy or too much. Two people being willing to talk about hard things is part of a healthy relationship.</p>
+        <p class="hand" style="font-size: 26px; margin: 20px 0 24px">My need to be heard is real. It's not a problem to fix.</p>
+      </div>
+
+      <!-- Beat 3: you can't force it -->
+      <div class="beat" data-beat="2" hidden>
+        <h1>You can't make them talk.</h1>
+        <p style="font-size: 17px">That's hard, and it's also a relief: their silence isn't yours to fix. When someone goes quiet or pulls away, it's often because they feel overwhelmed or ashamed, not because they're trying to hurt you.</p>
+        <details class="why card" style="margin: 16px 0 24px">
+          <summary>Why would they shut down?</summary>
+          <div class="body">
+            <p>Under every hard conversation is a quiet one each person has with themselves: <i>What does this say about me?</i> Am I a good partner? Am I enough? When a conversation seems to answer "no," pulling away can be a way to protect against that shame.</p>
+            <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 6</span>
+            <p style="margin-top: 10px">And how it lands on you isn't always what they meant. You can only guess their intent, and when we're hurt, we usually guess the worst.</p>
+            <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 3</span>
+          </div>
+        </details>
+      </div>
+
+      <!-- Beat 4: what now -->
+      <div class="beat" data-beat="3" hidden>
+        <h1 id="nowTitle"></h1>
+        <p id="nowLead" style="font-size: 17px"></p>
+        <div class="card stack" style="margin: 16px 0">
+          <p class="eyebrow" style="margin: 0">You could say</p>
+          <p class="hand" id="nowSay" style="font-size: 26px"></p>
+          <button class="btn" id="nowCopy" type="button" style="align-self: flex-end">Copy</button>
         </div>
-      </details>
-    </div>
-    <div class="card" style="margin-top: 20px">
-      <h2>If you feel unsafe</h2>
-      <p class="muted" style="margin: 0">This app is for everyday hard conversations. If you're afraid of your partner, you deserve real support. In the US, call or text the National Domestic Violence Hotline at <a href="tel:18007997233">1-800-799-7233</a>, or text START to <a href="sms:88788">88788</a>. In an emergency, call 911.</p>
+        <p class="eyebrow" style="margin: 20px 0 8px">Then</p>
+        <div id="nowDo"></div>
+        <span class="src" id="nowSrc" style="margin-top: 14px"></span>
+        <div class="row" style="margin: 24px 0">
+          <button class="link" type="button" data-go="vent">I'm angry about it →</button>
+          <button class="link" type="button" data-go="say">Plan what to say later →</button>
+        </div>
+      </div>
+
+      <button class="btn" id="helpNext" type="button" style="width: 100%">Next</button>
     </div>
   </section>
 
@@ -457,15 +509,78 @@
   // Carry the home draft into Vent!
   document.getElementById('homeDraft').addEventListener('input', e => document.getElementById('ventText').value = e.target.value);
 
-  // ---- Help!
-  const helpLines = [
-    "I can see this is a lot. We can pause. I'll come back to it at 7.",
-    "I'm not mad at you. I just want us to figure this out together.",
-    "You don't have to have the answer right now.",
-    "Take your time. I'm not going anywhere.",
-    "I said that clumsily. Can I try again?"
+  // ---- Help! : pick a doorway, then four short beats
+  const DOORS = [
+    { id: 'shutdown', t: 'They shut down mid-talk', d: 'I brought something up and they went blank.',
+      now: "Pause it on purpose.", lead: "Pushing through usually makes shutting down worse. Calling a pause, with a time to come back, tells them you're not giving up and not chasing.",
+      say: "I can see this is a lot right now. Let's stop for tonight. Can we come back to it tomorrow after dinner?",
+      do: ["Take real space, at least twenty minutes. Do something that calms your body.", "Come back at the time you said. That's what builds trust."],
+      src: "Stone, Patton & Heen, Difficult Conversations, ch. 6" },
+    { id: 'quiet', t: "They've gone quiet on me", d: "They're cold, distant or acting like nothing happened.",
+      now: "Name it once. Then don't chase.", lead: "Saying what you notice, once and kindly, leaves the door open without pressure. Chasing (more texts, more questions) usually pushes an overwhelmed person further away.",
+      say: "I've noticed you've been quiet since this morning. I'm not upset with you. I'm here when you're ready to talk.",
+      do: ["Then go do something for yourself. Their mood doesn't have to set yours.", "If it lasts for days, it's okay to say plainly that the silence is hard for you."],
+      src: "Rosenberg, Nonviolent Communication, ch. 3 & 6" },
+    { id: 'refuse', t: "They won't talk about it", d: "I keep trying and they keep changing the subject or saying no.",
+      now: "Ask for a time, not right now.", lead: "\"Not now\" is a fair answer. \"Never\" isn't a workable one for something that matters to you. Asking for a specific time respects both.",
+      say: "I hear that you don't want to talk about this right now. It matters to me, so I'd like us to pick a time this week. When works for you?",
+      do: ["If it keeps getting pushed off, that's information. You can decide what you'll do, like asking to talk with a couples counselor together.", "Keep it about your action, not a threat. Then follow through."],
+      src: "Rosenberg, Nonviolent Communication, ch. 6; Tawwab, Set Boundaries, Find Peace" },
+    { id: 'gone', t: 'They disappeared', d: "They left, or they're not answering my texts or calls.",
+      now: "Send one message. Then let go.", lead: "One clear, calm message does more than ten anxious ones. You can't control when they come back. You can control how you treat yourself while you wait.",
+      say: "I'm not going to keep texting. I'd like to know you're okay, and I want to talk when you're back.",
+      do: ["Put the phone in another room for a while. Call a friend, take a walk, eat something.", "When they're back, it's okay to say that disappearing is hard for you, and ask what would help next time."],
+      src: "Tawwab, Set Boundaries, Find Peace" }
   ];
-  document.getElementById('helpList').innerHTML = helpLines.map(l => `<p class="hand phrase" style="font-size: 23px; margin: 0">${l}</p>`).join('');
+  const doorEsc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.getElementById('doorways').innerHTML = DOORS.map(x =>
+    `<button class="tile" type="button" data-door="${x.id}"><strong>${doorEsc(x.t)}</strong><span class="d">${doorEsc(x.d)}</span></button>`).join('');
+
+  let door = null, beat = 0, breathTimer = null;
+  const beats = [...document.querySelectorAll('.beat')];
+  const eyebrows = ['Breathe', "You're okay", 'Let go of what you can’t control', 'What now'];
+  function startBreath() {
+    clearInterval(breathTimer);
+    const w = document.getElementById('breathWord'); let inhale = true; w.textContent = 'Breathe in…';
+    const tick = () => { inhale = !inhale; w.textContent = inhale ? 'Breathe in…' : 'Breathe out…'; clearInterval(breathTimer); breathTimer = setInterval(tick, inhale ? 4000 : 6000); };
+    breathTimer = setInterval(tick, 4000);
+  }
+  function showBeat() {
+    beats.forEach((b, i) => b.hidden = i !== beat);
+    document.getElementById('helpEyebrow').textContent = `${door.t} · ${eyebrows[beat]}`;
+    document.getElementById('helpDots').innerHTML = beats.map((_, i) =>
+      `<span style="width: 8px; height: 8px; border-radius: 50%; background: ${i === beat ? '#64BE94' : '#333238'}"></span>`).join('');
+    const next = document.getElementById('helpNext');
+    next.hidden = beat === 3;
+    next.textContent = beat === 0 ? "I'm a little calmer" : 'Next';
+    if (beat === 0) startBreath(); else clearInterval(breathTimer);
+    if (beat === 3) {
+      document.getElementById('nowTitle').textContent = door.now;
+      document.getElementById('nowLead').textContent = door.lead;
+      document.getElementById('nowSay').textContent = door.say;
+      document.getElementById('nowDo').innerHTML = door.do.map(d => `<p class="check" style="cursor: default; margin: 0"><span style="color: #64BE94">•</span><span>${doorEsc(d)}</span></p>`).join('');
+      document.getElementById('nowSrc').textContent = door.src;
+    }
+    window.scrollTo(0, 0);
+  }
+  function openDoor(id) {
+    door = DOORS.find(x => x.id === id); beat = 0;
+    document.getElementById('helpMenu').hidden = true; document.getElementById('helpFlow').hidden = false; showBeat();
+  }
+  function closeDoor() {
+    clearInterval(breathTimer); door = null;
+    document.getElementById('helpMenu').hidden = false; document.getElementById('helpFlow').hidden = true;
+  }
+  document.getElementById('doorways').addEventListener('click', e => { const b = e.target.closest('[data-door]'); if (b) openDoor(b.dataset.door); });
+  document.getElementById('helpNext').addEventListener('click', () => { if (beat < 3) { beat++; showBeat(); } });
+  document.getElementById('helpBack').addEventListener('click', () => { if (beat > 0) { beat--; showBeat(); } else closeDoor(); });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#help') closeDoor(); });
+  document.querySelector('nav [data-go="help"]').addEventListener('click', closeDoor);
+  document.getElementById('nowCopy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(document.getElementById('nowSay').textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Select and copy'; }
+    setTimeout(() => e.target.textContent = 'Copy', 1600);
+  });
 
   // ---- Learn
   const phrases = {
