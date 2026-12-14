@@ -76,6 +76,9 @@
   details.sit[open] summary::after { content: "–"; }
   details.sit .in { padding: 0 18px 18px; }
   .thought { font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; line-height: 1.2; margin: 0 0 8px; padding-left: 14px; border-left: 2px solid var(--line); }
+  .rq { padding: 2px 0 2px 14px; border-left: 3px solid var(--pinksta); }
+  .rq p { margin: 0 0 4px; font-size: 16px; line-height: 1.45; font-style: italic; color: var(--fog); }
+  .rq span { font-size: 12px; color: var(--muted); }
   /* Teaching: "Why?" panels, lessons, sources */
   details.why { margin-top: 10px; }
   details.why summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tranquility); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
@@ -160,6 +163,7 @@
     <details class="why card">
       <summary>Why check in first?</summary>
       <div class="body">
+        <blockquote class="rq" style="margin: 0 0 14px"><p>“The very first step toward not being controlled by the sensations that pass through our minds is simply noticing them and naming them.”</p><span>— Rikki Cloos</span></blockquote>
         <p><b>Calm body.</b> Hard conversations are mostly about feelings, not facts. Feelings you haven't sorted out tend to leak into the talk as blame or sarcasm, even when you're trying to stick to the issue.</p>
         <span class="src">Stone, Patton &amp; Heen, Difficult Conversations, ch. 5</span>
         <p style="margin-top: 10px"><b>Know your ask.</b> Before raising something, it helps to know your purpose. What do you actually hope will change? Without that, the talk can turn into a list of complaints.</p>
@@ -177,6 +181,7 @@
     <p class="eyebrow">Vent!</p>
     <h1>Your anger is<br>trying to tell you something.</h1>
     <p class="muted" style="margin: -8px 0 20px">Anger isn't bad. It's a signal that something you need isn't happening, or that a line got crossed. Let's find out what yours is pointing to.</p>
+    <blockquote class="rq" style="margin: -8px 0 20px"><p>“It’s okay to need things.”</p><span>— Rikki Cloos</span></blockquote>
 
     <!-- Step 1 -->
     <div class="card stack">
@@ -230,6 +235,7 @@
     <div class="card stack" id="ventStep3" style="margin-top: 16px" hidden>
       <p class="eyebrow" style="margin: 0">3 · Find the need</p>
       <p style="margin: 0">What is your anger protecting? The green ones are what your vent seems to point to. Tap the <b>one or two</b> that feel most true. Picking is the important part.</p>
+      <blockquote class="rq" style="margin: 0"><p>“…every argument, conflict, complaint, and criticism is a fumbled attempt to ask, ‘Do I matter to you?’”</p><span>— Rikki Cloos</span></blockquote>
       <div class="chips" id="ventNeeds" role="group" aria-label="Needs"></div>
       <label class="check" style="border-bottom: none; padding-bottom: 0"><input type="checkbox" id="ventCrossed"> <span>I've already told them this, and it keeps happening. A line got crossed.</span></label>
       <details class="why">
@@ -352,6 +358,8 @@
           <span class="src">Rosenberg, Nonviolent Communication, ch. 6</span>
         </div>
       </details>
+      <p class="note" style="margin: 0">Each time you speak up:</p>
+      <blockquote class="rq" style="margin: 0"><p>“…you are communicating to yourself and others that you are brave, full of self-respect, and that your needs matter.”</p><span>— Rikki Cloos</span></blockquote>
       <div class="row">
         <button class="link" data-go="help">What if it doesn't land?</button>
         <button class="btn" id="copyBtn" type="button">Copy</button>
@@ -386,6 +394,7 @@
         <h2 style="margin: 0">If it keeps getting worse</h2>
         <p class="muted" style="margin: 0">Sometimes the kindest thing is a boundary. A boundary isn't a rule for them. It's a clear statement of what you'll do to take care of yourself.</p>
         <p class="hand" style="font-size: 23px">If we're yelling, I'm going to step outside and come back in twenty minutes.</p>
+        <blockquote class="rq" style="margin: 0"><p>“Practice saying ‘no’ without further explanation. You don’t need to defend any of the reasons why you do or do not want to do something.”</p><span>— Rikki Cloos</span></blockquote>
         <details class="why">
           <summary>Why this works</summary>
           <div class="body">
@@ -425,12 +434,14 @@
         <h1>It's okay to want to talk.</h1>
         <p style="font-size: 17px">Wanting to talk things through isn't needy or too much. Two people being willing to talk about hard things is part of a healthy relationship.</p>
         <p class="hand" style="font-size: 26px; margin: 20px 0 24px">My need to be heard is real. It's not a problem to fix.</p>
+        <blockquote class="rq" style="margin: 0 0 24px"><p>“You build intimacy with someone by letting them see the real you.”</p><span>— Rikki Cloos</span></blockquote>
       </div>
 
       <!-- Beat 3: you can't force it -->
       <div class="beat" data-beat="2" hidden>
         <h1>You can't make them talk.</h1>
         <p style="font-size: 17px">That's hard, and it's also a relief: their silence isn't yours to fix. When someone goes quiet or pulls away, it's often because they feel overwhelmed or ashamed, not because they're trying to hurt you.</p>
+        <blockquote class="rq" style="margin: 16px 0 0"><p>“This fear arises from the fact that closeness and love hasn’t been a safe experience for them in the past.”</p><span>— Rikki Cloos</span></blockquote>
         <details class="why card" style="margin: 16px 0 24px">
           <summary>Why would they shut down?</summary>
           <div class="body">
@@ -454,6 +465,7 @@
         <p class="eyebrow" style="margin: 20px 0 8px">Then</p>
         <div id="nowDo"></div>
         <span class="src" id="nowSrc" style="margin-top: 14px"></span>
+        <div id="nowQuote"></div>
         <div class="row" style="margin: 24px 0">
           <button class="link" type="button" data-go="vent">I'm angry about it →</button>
           <button class="link" type="button" data-go="say">Plan what to say later →</button>
@@ -473,6 +485,7 @@
     <div class="card stack">
       <p style="margin: 0">No one can know what's in someone else's head. These are <b>possibilities</b>, based on what we know about <b>distant partners</b>: people who learned to protect a tender heart by keeping a little distance.</p>
       <p class="muted" style="margin: 0">Use them to stay curious, not to diagnose. Understanding them doesn't mean you stop needing what you need.</p>
+      <blockquote class="rq" style="margin: 0"><p>“…they sadly find themselves battling feelings of discomfort and even fear when faced with the very closeness they seek.”</p><span>— Rikki Cloos</span></blockquote>
       <details class="why">
         <summary>Where does this come from?</summary>
         <div class="body">
@@ -496,6 +509,7 @@
     <a href="#help" class="link" style="display: inline-block; text-decoration: none">← Help!</a>
     <p class="eyebrow" style="margin-top: 8px">Self-compassion</p>
     <h1>How are you talking<br>to yourself?</h1>
+    <blockquote class="rq" style="margin: -8px 0 20px"><p>“Your anxiety is lying to you.”</p><span>— Rikki Cloos</span></blockquote>
 
     <div class="card stack">
       <label for="criticText">What is the voice in your head saying right now?<small>Write it exactly, even if it's harsh.</small></label>
@@ -506,6 +520,7 @@
       <div id="friendOut" hidden>
         <p class="eyebrow" style="margin: 8px 0 6px">Read this to yourself, slowly</p>
         <p class="hand" id="friendResult" style="font-size: 26px"></p>
+        <blockquote class="rq" style="margin: 16px 0 0"><p>“You are actually lovable right now, as is, without any improvement at all.”</p><span>— Rikki Cloos</span></blockquote>
       </div>
     </div>
 
@@ -524,6 +539,7 @@
         <p class="hand" style="font-size: 25px; margin: 8px 0 4px">May I be kind to myself in this moment.</p>
         <p class="note" style="margin: 0">Or whatever words feel kind to you: "I've got you." "You're doing your best."</p>
       </div>
+      <blockquote class="rq" style="margin: 4px 0"><p>“Self-compassion reminds us that setbacks and mistakes are a natural and inevitable part of the human experience and the learning process.”</p><span>— Rikki Cloos</span></blockquote>
       <details class="why">
         <summary>Why this works</summary>
         <div class="body">
@@ -537,6 +553,7 @@
 
     <div class="card stack" style="margin-top: 16px">
       <p style="margin: 0"><b>Kind isn't the same as soft.</b> Being gentle with yourself doesn't mean letting yourself off the hook. It's what gives you the steadiness to say the brave thing.</p>
+      <blockquote class="rq" style="margin: 0"><p>“Being allowed to be bad at something also helps us to learn and grow through our mistakes.”</p><span>— Rikki Cloos</span></blockquote>
       <a href="#say" class="link" style="text-decoration: none; color: #64BE94; padding: 4px 0">Ready to say it →</a>
     </div>
 
@@ -628,22 +645,22 @@
 
   // ---- Help! : pick a doorway, then four short beats
   const DOORS = [
-    { id: 'shutdown', t: 'They shut down mid-talk', d: 'I brought something up and they went blank.',
+    { id: 'shutdown', q: '“I’m going to give myself some time to calm down, then choose how I’d like to handle this.”', t: 'They shut down mid-talk', d: 'I brought something up and they went blank.',
       now: "Pause it on purpose.", lead: "Pushing through usually makes shutting down worse. Calling a pause, with a time to come back, tells them you're not giving up and not chasing.",
       say: "I can see this is a lot right now. Let's stop for tonight. Can we come back to it tomorrow after dinner?",
       do: ["Take real space, at least twenty minutes. Do something that calms your body.", "Come back at the time you said. That's what builds trust."],
       src: "Stone, Patton & Heen, Difficult Conversations, ch. 6" },
-    { id: 'quiet', t: "They've gone quiet on me", d: "They're cold, distant or acting like nothing happened.",
+    { id: 'quiet', q: '“Emotions (even negative ones!) need to be okay for everyone to have from time to time.”', t: "They've gone quiet on me", d: "They're cold, distant or acting like nothing happened.",
       now: "Name it once. Then don't chase.", lead: "Saying what you notice, once and kindly, leaves the door open without pressure. Chasing (more texts, more questions) usually pushes an overwhelmed person further away.",
       say: "I've noticed you've been quiet since this morning. I'm not upset with you. I'm here when you're ready to talk.",
       do: ["Then go do something for yourself. Their mood doesn't have to set yours.", "If it lasts for days, it's okay to say plainly that the silence is hard for you."],
       src: "Rosenberg, Nonviolent Communication, ch. 3 & 6" },
-    { id: 'refuse', t: "They won't talk about it", d: "I keep trying and they keep changing the subject or saying no.",
+    { id: 'refuse', q: '“Their resistance to you voicing your needs doesn’t mean that your needs are wrong.”', t: "They won't talk about it", d: "I keep trying and they keep changing the subject or saying no.",
       now: "Ask for a time, not right now.", lead: "\"Let's talk later\" can feel like a brush-off. Asking for a specific time turns it into a real plan, and shows them you're not going to ambush them.",
       say: "I hear that you don't want to talk about this right now. It matters to me, so I'd like us to pick a time this week. When works for you?",
       do: ["If it keeps getting pushed off, that's information. You can decide what you'll do, like asking to talk with a couples counselor together.", "Keep it about your action, not a threat. Then follow through."],
       src: "Rosenberg, Nonviolent Communication, ch. 6; Tawwab, Set Boundaries, Find Peace" },
-    { id: 'gone', t: 'They disappeared', d: "They left, or they're not answering my texts or calls.",
+    { id: 'gone', q: '“…the healthiest relationships include two partners who are good at taking care of themselves and connecting with each other.”', t: 'They disappeared', d: "They left, or they're not answering my texts or calls.",
       now: "Send one message. Then let go.", lead: "One clear, calm message does more than ten anxious ones. You can't control when they come back. You can control how you treat yourself while you wait.",
       say: "I'm not going to keep texting. I'd like to know you're okay, and I want to talk when you're back.",
       do: ["Put the phone in another room for a while. Call a friend, take a walk, eat something.", "When they're back, it's okay to say that disappearing is hard for you, and ask what would help next time."],
@@ -677,6 +694,7 @@
       document.getElementById('nowSay').textContent = door.say;
       document.getElementById('nowDo').innerHTML = door.do.map(d => `<p class="check" style="cursor: default; margin: 0"><span style="color: #64BE94">•</span><span>${doorEsc(d)}</span></p>`).join('');
       document.getElementById('nowSrc').textContent = door.src;
+      document.getElementById('nowQuote').innerHTML = door.q ? `<blockquote class="rq" style="margin: 20px 0 0"><p>${doorEsc(door.q)}</p><span>— Rikki Cloos</span></blockquote>` : '';
     }
     window.scrollTo(0, 0);
   }
@@ -725,6 +743,14 @@
   // Lessons: Say it's own summaries of the ideas, with where each comes from
   const R = 'Marshall Rosenberg', S = 'Stone, Patton & Heen', T = 'Nedra Glover Tawwab';
   const lessons = [
+    { t: "Under every fight is a question", by: "Rikki Cloos", body: "The thing you're arguing about (the texts, the dishes, the lateness) is rarely the real issue. Underneath, both of you are usually asking whether you matter to each other.",
+      q: "…every argument, conflict, complaint, and criticism is a fumbled attempt to ask, ‘Do I matter to you?’", src: "Rikki Cloos" },
+    { t: "Your side of the street", by: "Rikki Cloos", body: "You can't control your partner. You can take good care of yourself: your body, your feelings, your own life. That takes pressure off both of you and leaves room for closeness.",
+      q: "…the healthiest relationships include two partners who are good at taking care of themselves and connecting with each other.", src: "Rikki Cloos" },
+    { t: "Start with small asks", by: "Rikki Cloos", body: "If speaking up feels terrifying, practice on little things first. Every small ask builds the muscle for the big ones.",
+      q: "Practice making small declarations and see how they feel.", yes: "I'm having a really bad day. Could I have a hug?", src: "Rikki Cloos" },
+    { t: "Guilt isn't shame", by: "Rikki Cloos", body: "Guilt can help you repair something you did. Shame tells you that you are the problem, and it gets in the way of every effort to grow. Self-compassion is the way through it.",
+      q: "While the feeling of guilt tells us that we did something bad, the feeling of shame tells us that we are bad.", src: "Rikki Cloos" },
     { t: "Say what a camera would see", by: R, body: "The first step of Nonviolent Communication is separating what happened from your judgment of it. When the two get mixed, people hear criticism and start defending themselves instead of listening.",
       no: "You never listen to me.", yes: "Twice tonight I started talking and you picked up your phone.", src: "Nonviolent Communication, ch. 3" },
     { t: "\"I feel like…\" is usually a thought", by: R, body: "When \"I feel\" is followed by that, like or you, what comes next is usually a thought, not a feeling. Words like ignored, abandoned or manipulated describe what you think the other person did. Naming your actual feeling is more honest and much harder to argue with.",
@@ -769,10 +795,13 @@
       <p class="by">${esc(l.by)}</p>
       <h2>${esc(l.t)}</h2>
       <p>${esc(l.body)}</p>
+      ${l.q ? `<blockquote class="rq" style="margin: 0 0 10px"><p>“${esc(l.q)}”</p><span>— Rikki Cloos</span></blockquote>` : ''}
       ${l.no || l.yes ? `<div class="ex">${l.no ? `<div class="no"><b>Instead of</b>${esc(l.no)}</div>` : ''}${l.yes ? `<div class="yes"><b>Try</b>${esc(l.yes)}</div>` : ''}</div>` : ''}
       <span class="src">${esc(l.src)}</span>
     </article>`;
   const sourcesHTML = `<div class="sources" style="margin-top: 8px">
+      <p>Cloos, Rikki. <i>The Anxious Hearts Guide</i>. 6th ed. Octopi Publishing Partners, 2021.</p>
+      <p>Cloos, Rikki. <i>Anxious &amp; Avoidant: Healing the Dynamic</i>.</p>
       <p>Rosenberg, Marshall B. <i>Nonviolent Communication: A Language of Life</i>. 3rd ed. PuddleDancer Press, 2015.</p>
       <p>Stone, Douglas, Bruce Patton, and Sheila Heen. <i>Difficult Conversations: How to Discuss What Matters Most</i>. 2nd ed. Penguin Books, 2010.</p>
       <p>Tawwab, Nedra Glover. <i>Set Boundaries, Find Peace: A Guide to Reclaiming Yourself</i>. TarcherPerigee, 2021.</p>

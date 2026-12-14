@@ -10,7 +10,7 @@ A small web app for people who get anxious bringing up hard things with a partne
 - **Help!**: four doorways (shut down mid-talk, gone quiet, won't talk about it, disappeared). Each walks through: breathe, it's okay to want to talk, you can't force it, then what to do or say next. Plus a boundary script and safety resources.
 - **Learn**: openers, repair lines, boundaries and asks.
 
-Each step explains *why* it works, grounded in:
+Each step explains *why* it works, with quotes from Rikki Cloos's own books (full references in the app under Learn → Sources), and grounded in:
 
 - Marshall B. Rosenberg, *Nonviolent Communication: A Language of Life* (3rd ed., 2015)
 - Douglas Stone, Bruce Patton & Sheila Heen, *Difficult Conversations* (2nd ed., 2010)
